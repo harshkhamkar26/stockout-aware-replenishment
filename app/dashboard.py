@@ -90,49 +90,53 @@ st.markdown(
     }}
     .logic-num {{
         font-family: 'JetBrains Mono', monospace;
-        font-size: 1.4rem;
+        font-size: 1.62rem;
         font-weight: 700;
         color: {PALETTE["ink"]};
-        line-height: 1.15;
+        line-height: 1.18;
     }}
     .logic-step.final .logic-num {{ color: {PALETTE["mint"]}; }}
     .logic-tag {{
-        font-size: 0.72rem;
-        font-weight: 600;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.80rem;
+        font-weight: 700;
         color: {PALETTE["ink_muted"]};
         text-transform: uppercase;
         letter-spacing: 0.06em;
-        margin-bottom: 0.2rem;
+        margin-bottom: 0.25rem;
     }}
-    .logic-note {{ font-size: 0.74rem; color: {PALETTE["ink_dim"]}; margin-top: 0.18rem; }}
+    .logic-note {{ font-family: 'DM Sans', sans-serif; font-size: 0.82rem; color: {PALETTE["ink_muted"]}; margin-top: 0.22rem; }}
     .logic-op {{
         font-family: 'JetBrains Mono', monospace;
-        font-size: 1.25rem;
+        font-size: 1.45rem;
         font-weight: 700;
         color: {PALETTE["mint"]};
         text-align: center;
     }}
     .story-grid {{
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 0.7rem;
-        margin-bottom: 1rem;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 0.85rem;
+        margin-bottom: 1.15rem;
     }}
     .story-card {{
-        background: rgba(18, 30, 25, 0.72);
+        background: rgba(18, 30, 25, 0.78);
         border: 1px solid {PALETTE["border"]};
-        border-radius: 13px;
-        padding: 0.8rem 0.95rem;
+        border-radius: 14px;
+        padding: 0.95rem 1.15rem;
     }}
     .story-card h5 {{
-        margin: 0 0 0.25rem 0;
-        font-size: 0.86rem;
+        font-family: 'Sora', sans-serif;
+        margin: 0 0 0.35rem 0;
+        font-size: 0.98rem;
+        font-weight: 700;
         color: {PALETTE["mint"]};
     }}
     .story-card p {{
+        font-family: 'DM Sans', sans-serif;
         margin: 0;
-        font-size: 0.80rem;
-        line-height: 1.45;
+        font-size: 0.90rem;
+        line-height: 1.5;
         color: {PALETTE["ink_muted"]};
     }}
     </style>
@@ -395,7 +399,7 @@ with tabs[0]:
             st.dataframe(
                 filtered[show_cols],
                 width="stretch",
-                height=318,
+                height=388,
                 hide_index=True,
                 column_config={
                     "status": st.column_config.TextColumn("Status"),
@@ -415,7 +419,7 @@ with tabs[0]:
                 render_chrono_dial(
                     stock_stats["hourly_oos_rate_by_hour"],
                     stock_stats["hourly_mean_sale_instock_by_hour"],
-                    height=330,
+                    height=395,
                 )
 
         if not filtered.empty:
@@ -545,7 +549,7 @@ with tabs[0]:
                     shelf_life=shelf_life,
                     apply_cap=apply_cap,
                     cap_mult=cap_mult,
-                    height=315,
+                    height=368,
                 )
             with hist_col:
                 if not sku_hist.empty:
@@ -663,7 +667,7 @@ with tabs[1]:
             columns={"alloc_qty": "milp_qty"}
         )
         comp_skus["greedy_qty"] = greedy_out["alloc_qty"].to_numpy()
-        render_allocation_mosaic(comp_skus, height=345)
+        render_allocation_mosaic(comp_skus, height=385)
 
         rescued_df = comp_skus[(comp_skus["milp_qty"] > 0.01) & (comp_skus["greedy_qty"] <= 0.01)]
         with st.expander(f"See the {len(rescued_df)} items Smart Splitter saved from being skipped", expanded=False):
@@ -786,7 +790,7 @@ with tabs[3]:
         )
 
     if not spike.empty:
-        render_shock_replay(spike, height=318)
+        render_shock_replay(spike, height=355)
     if not delay.empty:
         st.altair_chart(chart_delay_shock(delay), width="stretch")
 

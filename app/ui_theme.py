@@ -1,4 +1,4 @@
-"""Botanical-Instrument Design System — deep moss-obsidian studio with hairline glass bezels."""
+"""ShelfPulse Design System — Sora + Fraunces + DM Sans + JetBrains Mono on deep moss-obsidian."""
 
 from __future__ import annotations
 
@@ -8,65 +8,70 @@ import streamlit as st
 PALETTE = {
     "bg": "#0B1210",
     "bg_elev": "#111C18",
-    "surface": "rgba(18, 30, 25, 0.78)",
+    "surface": "rgba(18, 30, 25, 0.82)",
     "surface_solid": "#13201B",
-    "surface_hi": "rgba(25, 43, 36, 0.88)",
-    "border": "rgba(184, 224, 204, 0.13)",
-    "border_strong": "rgba(184, 224, 204, 0.28)",
-    "ink": "#EAF3EE",
-    "ink_muted": "#92A89D",
-    "ink_dim": "#637A6F",
-    "mint": "#4AF0B3",          # Primary heirloom signal / optimal / ACI / MILP
-    "mint_soft": "rgba(74, 240, 179, 0.13)",
+    "surface_hi": "rgba(25, 43, 36, 0.92)",
+    "border": "rgba(184, 224, 204, 0.16)",
+    "border_strong": "rgba(184, 224, 204, 0.30)",
+    "ink": "#F1F7F4",
+    "ink_muted": "#AEC2B8",       # Lifted for crisp WCAG AA+ readability on dark bg
+    "ink_dim": "#859E92",
+    "mint": "#4AF0B3",
+    "mint_soft": "rgba(74, 240, 179, 0.14)",
     "emerald": "#1F9D73",
-    "saffron": "#F5B54B",       # Drift flag / shortage / warning
-    "saffron_soft": "rgba(245, 181, 75, 0.14)",
-    "coral": "#FF6B5B",         # Waste / stockout critical / shock
-    "coral_soft": "rgba(255, 107, 91, 0.14)",
-    "slate": "#7C939A",         # Baseline / raw comparison
-    "slate_soft": "rgba(124, 147, 154, 0.15)",
-    "sand_soft": "rgba(245, 222, 168, 0.12)",
-    "sand_ink": "#EBD7A7",
+    "saffron": "#F7BC58",
+    "saffron_soft": "rgba(247, 188, 88, 0.15)",
+    "coral": "#FF7666",
+    "coral_soft": "rgba(255, 118, 102, 0.15)",
+    "slate": "#90A8B0",
+    "slate_soft": "rgba(144, 168, 176, 0.16)",
+    "sand_soft": "rgba(245, 222, 168, 0.14)",
+    "sand_ink": "#F2DFB2",
 }
 
 
 def register_altair_theme() -> None:
-    """Register dark botanical-instrument Altair theme matching the glass UI."""
+    """Register legible high-contrast Altair theme matching DM Sans + JetBrains Mono."""
     def _theme() -> dict:
         return {
             "config": {
                 "background": "transparent",
                 "view": {"stroke": "transparent", "fill": "transparent"},
                 "title": {
-                    "font": "Space Grotesk, Inter, sans-serif",
-                    "fontSize": 14,
+                    "font": "Sora, DM Sans, sans-serif",
+                    "fontSize": 15.5,
                     "fontWeight": 600,
                     "color": PALETTE["ink"],
                     "anchor": "start",
-                    "offset": 12,
+                    "offset": 14,
                 },
                 "axis": {
-                    "domainColor": "rgba(184, 224, 204, 0.22)",
-                    "gridColor": "rgba(184, 224, 204, 0.08)",
+                    "domainColor": "rgba(184, 224, 204, 0.28)",
+                    "gridColor": "rgba(184, 224, 204, 0.10)",
                     "gridDash": [3, 4],
-                    "tickColor": "rgba(184, 224, 204, 0.22)",
+                    "tickColor": "rgba(184, 224, 204, 0.28)",
                     "labelColor": PALETTE["ink_muted"],
                     "titleColor": PALETTE["ink"],
-                    "labelFont": "JetBrains Mono, Consolas, monospace",
-                    "labelFontSize": 11,
-                    "titleFont": "Space Grotesk, Inter, sans-serif",
-                    "titleFontSize": 11.5,
-                    "titleFontWeight": 500,
-                    "titlePadding": 9,
+                    "labelFont": "DM Sans, sans-serif",
+                    "labelFontSize": 12.2,
+                    "labelLimit": 240,
+                    "titleFont": "DM Sans, sans-serif",
+                    "titleFontSize": 12.8,
+                    "titleFontWeight": 600,
+                    "titlePadding": 10,
                 },
                 "legend": {
-                    "labelColor": PALETTE["ink_muted"],
+                    "labelColor": PALETTE["ink"],
                     "titleColor": PALETTE["ink"],
-                    "labelFont": "Space Grotesk, Inter, sans-serif",
-                    "labelFontSize": 11.5,
-                    "titleFontSize": 11,
+                    "labelFont": "DM Sans, sans-serif",
+                    "labelFontSize": 12.5,
+                    "labelLimit": 260,
+                    "titleFont": "DM Sans, sans-serif",
+                    "titleFontSize": 12,
                     "orient": "top",
                     "symbolType": "circle",
+                    "symbolSize": 110,
+                    "padding": 6,
                 },
                 "range": {
                     "category": [
@@ -85,23 +90,25 @@ def register_altair_theme() -> None:
 
 
 def inject_css() -> None:
-    """Inject atmospheric layered botanical-glass CSS with kinetic micro-interactions."""
+    """Inject cohesive Sora / Fraunces / DM Sans / JetBrains Mono typography & high-contrast styles."""
     st.markdown(
         f"""
         <style>
-        @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500;1,9..144,700&family=JetBrains+Mono:wght@500;600;700&family=Sora:wght@500;600;700;800&display=swap');
 
-        html, body, [class*="css"] {{
-            font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+        /* Global body typography */
+        html, body, .stApp, [class*="css"] {{
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+            font-size: 15px;
             color: {PALETTE["ink"]};
         }}
 
-        /* Deep moss-obsidian canvas with subtle ambient light blooms */
+        /* Deep moss-obsidian canvas with soft ambient glow */
         .stApp {{
             background-color: {PALETTE["bg"]};
             background-image:
-                radial-gradient(ellipse 68% 45% at 12% -5%, rgba(31, 157, 115, 0.20), transparent 62%),
-                radial-gradient(ellipse 52% 40% at 92% 8%, rgba(245, 181, 75, 0.11), transparent 58%),
+                radial-gradient(ellipse 68% 45% at 12% -5%, rgba(31, 157, 115, 0.22), transparent 62%),
+                radial-gradient(ellipse 52% 40% at 92% 8%, rgba(247, 188, 88, 0.12), transparent 58%),
                 radial-gradient(ellipse 55% 45% at 50% 105%, rgba(74, 240, 179, 0.08), transparent 65%),
                 linear-gradient(rgba(184, 224, 204, 0.025) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(184, 224, 204, 0.025) 1px, transparent 1px);
@@ -110,60 +117,145 @@ def inject_css() -> None:
         }}
 
         .block-container {{
-            padding-top: 1.25rem;
-            padding-bottom: 3rem;
-            max-width: 1400px;
+            padding-top: 1.4rem;
+            padding-bottom: 3.2rem;
+            padding-left: 2rem;
+            padding-right: 2rem;
+            max-width: 1440px;
         }}
 
-        /* Sidebar frosted glass */
+        /* Headings scale (Sora geometric display) */
+        h1 {{ font-family: 'Sora', sans-serif !important; font-weight: 800 !important; letter-spacing: -0.03em !important; color: {PALETTE["ink"]} !important; }}
+        h2 {{ font-family: 'Sora', sans-serif !important; font-size: 1.55rem !important; font-weight: 700 !important; color: {PALETTE["ink"]} !important; margin-top: 0.4rem !important; }}
+        h3 {{ font-family: 'Sora', sans-serif !important; font-size: 1.32rem !important; font-weight: 700 !important; color: {PALETTE["ink"]} !important; margin-top: 0.35rem !important; }}
+        h4 {{ font-family: 'Sora', sans-serif !important; font-size: 1.12rem !important; font-weight: 600 !important; color: {PALETTE["ink"]} !important; }}
+
+        /* Crisp readable labels, body copy, captions */
+        [data-testid="stWidgetLabel"] label,
+        [data-testid="stWidgetLabel"] p {{
+            font-family: 'DM Sans', sans-serif !important;
+            font-size: 0.92rem !important;
+            font-weight: 600 !important;
+            color: {PALETTE["ink"]} !important;
+            line-height: 1.35 !important;
+        }}
+        .stMarkdown p, .stMarkdown li {{
+            font-size: 0.96rem !important;
+            line-height: 1.55 !important;
+            color: {PALETTE["ink_muted"]};
+        }}
+        .stCaption, .stCaption p, [data-testid="stCaptionContainer"] p {{
+            font-size: 0.88rem !important;
+            line-height: 1.5 !important;
+            color: {PALETTE["ink_muted"]} !important;
+        }}
+
+        /* Sidebar frosted glass & high contrast */
         section[data-testid="stSidebar"] {{
-            background: rgba(11, 19, 16, 0.92);
+            background: rgba(11, 19, 16, 0.95) !important;
             border-right: 1px solid {PALETTE["border"]};
             backdrop-filter: blur(18px);
         }}
-        section[data-testid="stSidebar"] * {{
-            color: {PALETTE["ink"]};
-        }}
-        section[data-testid="stSidebar"] label,
-        section[data-testid="stSidebar"] .stMarkdown p {{
-            color: {PALETTE["ink_muted"]};
-        }}
-
-        /* Force crisp legibility on Streamlit native inputs/labels */
-        [data-testid="stWidgetLabel"] label,
-        [data-testid="stWidgetLabel"] p,
-        .stMarkdown p,
-        .stCaption p {{
-            color: {PALETTE["ink_muted"]};
-        }}
-        h1, h2, h3, h4 {{
+        section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {{
+            font-size: 0.92rem !important;
+            font-weight: 600 !important;
             color: {PALETTE["ink"]} !important;
-            font-family: 'Space Grotesk', sans-serif !important;
-            letter-spacing: -0.02em;
         }}
 
-        /* Animated hero masthead */
+        /* Native dark-mode control legibility (inputs, selects, radios, sliders, expanders) */
+        div[data-baseweb="select"] > div {{
+            background-color: #13211C !important;
+            border: 1px solid {PALETTE["border_strong"]} !important;
+            border-radius: 10px !important;
+            color: {PALETTE["ink"]} !important;
+            font-size: 0.94rem !important;
+        }}
+        div[data-baseweb="select"] span,
+        div[data-baseweb="select"] div {{
+            color: {PALETTE["ink"]} !important;
+            font-family: 'DM Sans', sans-serif !important;
+        }}
+        input[type="text"], input[type="number"] {{
+            background-color: #13211C !important;
+            color: {PALETTE["ink"]} !important;
+            font-family: 'JetBrains Mono', monospace !important;
+            font-size: 0.94rem !important;
+            border-radius: 9px !important;
+        }}
+        div[data-baseweb="input"] {{
+            background-color: #13211C !important;
+            border: 1px solid {PALETTE["border_strong"]} !important;
+            border-radius: 10px !important;
+        }}
+        [data-testid="stRadio"] label span,
+        [data-testid="stRadio"] label p {{
+            font-size: 0.92rem !important;
+            font-weight: 600 !important;
+            color: {PALETTE["ink"]} !important;
+        }}
+        [data-testid="stToggle"] label p {{
+            font-size: 0.92rem !important;
+            font-weight: 600 !important;
+            color: {PALETTE["ink"]} !important;
+        }}
+        [data-testid="stSlider"] [data-testid="stTickBarMin"],
+        [data-testid="stSlider"] [data-testid="stTickBarMax"],
+        [data-testid="stThumbValue"] {{
+            font-family: 'JetBrains Mono', monospace !important;
+            font-size: 0.86rem !important;
+            font-weight: 600 !important;
+            color: {PALETTE["mint"]} !important;
+        }}
+        [data-testid="stExpander"] summary,
+        [data-testid="stExpander"] summary p {{
+            font-family: 'Sora', sans-serif !important;
+            font-size: 0.96rem !important;
+            font-weight: 600 !important;
+            color: {PALETTE["ink"]} !important;
+        }}
+        [data-testid="stExpander"] {{
+            background: rgba(18, 30, 25, 0.72) !important;
+            border: 1px solid {PALETTE["border"]} !important;
+            border-radius: 14px !important;
+        }}
+
+        /* Dropdown menu popup */
+        ul[role="listbox"] {{
+            background-color: #12201B !important;
+            border: 1px solid {PALETTE["border_strong"]} !important;
+        }}
+        ul[role="listbox"] li {{
+            color: {PALETTE["ink"]} !important;
+            font-family: 'DM Sans', sans-serif !important;
+            font-size: 0.92rem !important;
+        }}
+        ul[role="listbox"] li:hover {{
+            background-color: rgba(74, 240, 179, 0.16) !important;
+        }}
+
+        /* Animations */
         @keyframes deskFloatIn {{
             from {{ opacity: 0; transform: translateY(10px); }}
             to {{ opacity: 1; transform: translateY(0); }}
         }}
         @keyframes pulseDot {{
             0%, 100% {{ box-shadow: 0 0 0 0 rgba(74, 240, 179, 0.55); }}
-            50% {{ box-shadow: 0 0 0 7px rgba(74, 240, 179, 0.0); }}
+            50% {{ box-shadow: 0 0 0 8px rgba(74, 240, 179, 0.0); }}
         }}
         @keyframes sheenSweep {{
             0% {{ transform: translateX(-120%) skewX(-18deg); }}
             100% {{ transform: translateX(260%) skewX(-18deg); }}
         }}
 
+        /* Hero masthead */
         .hero-shell {{
             position: relative;
             overflow: hidden;
-            background: linear-gradient(135deg, rgba(19, 34, 28, 0.88), rgba(13, 22, 19, 0.92));
+            background: linear-gradient(135deg, rgba(19, 34, 28, 0.90), rgba(13, 22, 19, 0.94));
             border: 1px solid {PALETTE["border_strong"]};
-            border-radius: 20px;
-            padding: 1.55rem 1.85rem;
-            margin-bottom: 1.05rem;
+            border-radius: 22px;
+            padding: 1.7rem 2rem;
+            margin-bottom: 1.15rem;
             backdrop-filter: blur(20px);
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(234, 243, 238, 0.12);
             animation: deskFloatIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -171,256 +263,249 @@ def inject_css() -> None:
         .hero-shell::after {{
             content: "";
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 28%;
-            height: 100%;
+            top: 0; left: 0; width: 26%; height: 100%;
             background: linear-gradient(90deg, transparent, rgba(74, 240, 179, 0.06), transparent);
-            animation: sheenSweep 9s ease-in-out infinite;
+            animation: sheenSweep 10s ease-in-out infinite;
             pointer-events: none;
         }}
         .hero-top {{
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
-            gap: 1.2rem;
+            gap: 1.3rem;
             flex-wrap: wrap;
         }}
         .hero-kicker {{
             display: inline-flex;
             align-items: center;
-            gap: 0.48rem;
+            gap: 0.5rem;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
+            font-size: 0.78rem;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.14em;
             color: {PALETTE["mint"]};
-            margin-bottom: 0.38rem;
+            margin-bottom: 0.42rem;
         }}
         .live-dot {{
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
+            width: 8px; height: 8px; border-radius: 50%;
             background: {PALETTE["mint"]};
             animation: pulseDot 2.2s infinite;
         }}
         .hero-title {{
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 2.35rem;
-            font-weight: 700;
-            line-height: 1.04;
-            margin: 0;
-            letter-spacing: -0.035em;
-            color: {PALETTE["ink"]};
+            font-family: 'Sora', sans-serif !important;
+            font-size: 2.75rem !important;
+            font-weight: 800 !important;
+            line-height: 1.06 !important;
+            margin: 0 !important;
+            letter-spacing: -0.04em !important;
+            color: {PALETTE["ink"]} !important;
         }}
         .hero-title em {{
-            font-family: 'Instrument Serif', Georgia, serif;
-            font-style: italic;
-            font-weight: 400;
-            font-size: 2.55rem;
-            color: {PALETTE["mint"]};
-            letter-spacing: -0.01em;
+            font-family: 'Fraunces', Georgia, serif !important;
+            font-style: italic !important;
+            font-weight: 600 !important;
+            font-size: 2.95rem !important;
+            color: {PALETTE["mint"]} !important;
+            letter-spacing: -0.02em !important;
         }}
         .hero-sub {{
-            font-size: 0.92rem;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1.02rem;
             color: {PALETTE["ink_muted"]};
-            margin: 0.45rem 0 0 0;
-            max-width: 720px;
-            line-height: 1.48;
+            margin: 0.55rem 0 0 0;
+            max-width: 760px;
+            line-height: 1.55;
         }}
-        .pill-row {{
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
-            align-items: center;
-        }}
+        .hero-sub strong {{ color: {PALETTE["ink"]}; }}
+
+        .pill-row {{ display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }}
         .pill {{
             display: inline-flex;
             align-items: center;
-            gap: 0.32rem;
-            padding: 0.28rem 0.72rem;
+            gap: 0.35rem;
+            padding: 0.34rem 0.82rem;
             border-radius: 999px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.70rem;
-            font-weight: 600;
-            letter-spacing: 0.02em;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
             white-space: nowrap;
-            backdrop-filter: blur(10px);
         }}
-        .pill-mint {{ background: {PALETTE["mint_soft"]}; color: {PALETTE["mint"]}; border: 1px solid rgba(74, 240, 179, 0.34); }}
-        .pill-saffron {{ background: {PALETTE["saffron_soft"]}; color: {PALETTE["saffron"]}; border: 1px solid rgba(245, 181, 75, 0.34); }}
-        .pill-coral {{ background: {PALETTE["coral_soft"]}; color: {PALETTE["coral"]}; border: 1px solid rgba(255, 107, 91, 0.36); }}
-        .pill-slate {{ background: {PALETTE["slate_soft"]}; color: #C2D2D6; border: 1px solid rgba(124, 147, 154, 0.30); }}
-        .pill-sand {{ background: {PALETTE["sand_soft"]}; color: {PALETTE["sand_ink"]}; border: 1px solid rgba(235, 215, 167, 0.28); }}
+        .pill-mint {{ background: {PALETTE["mint_soft"]}; color: {PALETTE["mint"]}; border: 1px solid rgba(74, 240, 179, 0.38); }}
+        .pill-saffron {{ background: {PALETTE["saffron_soft"]}; color: {PALETTE["saffron"]}; border: 1px solid rgba(247, 188, 88, 0.38); }}
+        .pill-coral {{ background: {PALETTE["coral_soft"]}; color: {PALETTE["coral"]}; border: 1px solid rgba(255, 118, 102, 0.40); }}
+        .pill-slate {{ background: {PALETTE["slate_soft"]}; color: #D5E2E6; border: 1px solid rgba(144, 168, 176, 0.34); }}
+        .pill-sand {{ background: {PALETTE["sand_soft"]}; color: {PALETTE["sand_ink"]}; border: 1px solid rgba(242, 223, 178, 0.32); }}
 
-        /* Interactive hovering KPI instrument tiles */
+        /* KPI Tiles */
         .kpi-grid {{
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-            gap: 0.85rem;
-            margin-bottom: 1rem;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 0.9rem;
+            margin-bottom: 1.05rem;
         }}
         .kpi-tile {{
             position: relative;
             background: {PALETTE["surface"]};
             border: 1px solid {PALETTE["border"]};
             border-radius: 16px;
-            padding: 1rem 1.15rem;
+            padding: 1.1rem 1.25rem;
             backdrop-filter: blur(14px);
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+            transition: transform 0.22s ease, border-color 0.22s ease;
             overflow: hidden;
         }}
-        .kpi-tile:hover {{
-            transform: translateY(-3px);
-            border-color: {PALETTE["border_strong"]};
-            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-        }}
-        .kpi-tile::before {{
-            content: "";
-            position: absolute;
-            top: 0; left: 0; right: 0; height: 2px;
-        }}
+        .kpi-tile:hover {{ transform: translateY(-3px); border-color: {PALETTE["border_strong"]}; }}
+        .kpi-tile::before {{ content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; }}
         .kpi-tile.mint::before {{ background: linear-gradient(90deg, {PALETTE["mint"]}, transparent); }}
         .kpi-tile.saffron::before {{ background: linear-gradient(90deg, {PALETTE["saffron"]}, transparent); }}
         .kpi-tile.coral::before {{ background: linear-gradient(90deg, {PALETTE["coral"]}, transparent); }}
         .kpi-tile.slate::before {{ background: linear-gradient(90deg, {PALETTE["slate"]}, transparent); }}
 
         .kpi-label {{
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.69rem;
-            font-weight: 600;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.80rem;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.09em;
+            letter-spacing: 0.07em;
             color: {PALETTE["ink_muted"]};
-            margin-bottom: 0.32rem;
+            margin-bottom: 0.35rem;
         }}
         .kpi-value {{
             font-family: 'JetBrains Mono', monospace;
             font-variant-numeric: tabular-nums;
-            font-size: 1.65rem;
+            font-size: 1.92rem;
             font-weight: 700;
             color: {PALETTE["ink"]};
             line-height: 1.15;
             letter-spacing: -0.02em;
         }}
         .kpi-meta {{
-            font-size: 0.77rem;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.86rem;
             color: {PALETTE["ink_muted"]};
-            margin-top: 0.28rem;
+            margin-top: 0.32rem;
         }}
 
-        /* Glassmorphic reason & warning callouts */
+        /* Signal callouts */
         .signal-bar {{
-            background: rgba(19, 34, 28, 0.72);
-            border: 1px solid rgba(74, 240, 179, 0.26);
+            background: rgba(19, 34, 28, 0.78);
+            border: 1px solid rgba(74, 240, 179, 0.28);
             border-left: 4px solid {PALETTE["mint"]};
             border-radius: 14px;
-            padding: 0.95rem 1.2rem;
-            margin: 0.55rem 0 1rem 0;
-            font-size: 0.90rem;
-            line-height: 1.54;
+            padding: 1.05rem 1.3rem;
+            margin: 0.65rem 0 1.05rem 0;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.98rem;
+            line-height: 1.6;
             color: {PALETTE["ink"]};
-            backdrop-filter: blur(12px);
         }}
         .signal-bar.amber {{
-            border-color: rgba(245, 181, 75, 0.32);
+            border-color: rgba(247, 188, 88, 0.36);
             border-left-color: {PALETTE["saffron"]};
-            background: rgba(46, 35, 18, 0.45);
+            background: rgba(46, 35, 18, 0.50);
         }}
         .signal-bar.coral {{
-            border-color: rgba(255, 107, 91, 0.38);
+            border-color: rgba(255, 118, 102, 0.42);
             border-left-color: {PALETTE["coral"]};
-            background: rgba(54, 23, 21, 0.52);
+            background: rgba(54, 23, 21, 0.56);
         }}
 
-        /* Custom sleek pill tab bar */
+        /* Tab bar */
         div[data-baseweb="tab-list"] {{
-            gap: 0.35rem;
-            background: rgba(16, 27, 23, 0.80);
+            gap: 0.4rem;
+            background: rgba(16, 27, 23, 0.84);
             border: 1px solid {PALETTE["border"]};
             border-radius: 14px;
-            padding: 0.32rem;
-            margin-bottom: 1.1rem;
-            backdrop-filter: blur(14px);
+            padding: 0.36rem;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
         }}
         button[data-baseweb="tab"] {{
             border-radius: 10px !important;
-            padding: 0.50rem 1.05rem !important;
-            font-family: 'Space Grotesk', sans-serif !important;
+            padding: 0.58rem 1.15rem !important;
+            font-family: 'Sora', sans-serif !important;
             font-weight: 600 !important;
-            font-size: 0.84rem !important;
+            font-size: 0.90rem !important;
             color: {PALETTE["ink_muted"]} !important;
-            transition: all 0.18s ease !important;
             border: none !important;
+            white-space: nowrap !important;
         }}
         button[data-baseweb="tab"]:hover {{
             color: {PALETTE["ink"]} !important;
-            background: rgba(74, 240, 179, 0.08) !important;
+            background: rgba(74, 240, 179, 0.10) !important;
         }}
         button[data-baseweb="tab"][aria-selected="true"] {{
             background: linear-gradient(135deg, {PALETTE["mint"]}, {PALETTE["emerald"]}) !important;
-            color: #062118 !important;
-            box-shadow: 0 4px 16px rgba(74, 240, 179, 0.25) !important;
+            color: #052017 !important;
+            box-shadow: 0 4px 16px rgba(74, 240, 179, 0.28) !important;
         }}
         div[data-baseweb="tab-highlight"] {{ display: none !important; }}
 
-        /* Subtle glass wrapper for failure cards */
+        /* Failure cards */
         .fail-card {{
             background: {PALETTE["surface"]};
             border: 1px solid {PALETTE["border"]};
             border-radius: 14px;
-            padding: 0.95rem 1.15rem;
-            margin-bottom: 0.65rem;
+            padding: 1.05rem 1.25rem;
+            margin-bottom: 0.75rem;
             transition: border-color 0.2s ease, transform 0.2s ease;
         }}
-        .fail-card:hover {{
-            border-color: {PALETTE["border_strong"]};
-            transform: translateX(3px);
-        }}
+        .fail-card:hover {{ border-color: {PALETTE["border_strong"]}; transform: translateX(3px); }}
         .fail-title {{
-            font-size: 0.95rem;
-            font-weight: 600;
+            font-family: 'Sora', sans-serif;
+            font-size: 1.06rem;
+            font-weight: 700;
             color: {PALETTE["ink"]};
-            margin: 0.25rem 0;
+            margin: 0.45rem 0 0.28rem 0;
         }}
         .fail-body {{
-            font-size: 0.84rem;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.94rem;
             color: {PALETTE["ink_muted"]};
-            line-height: 1.5;
+            line-height: 1.55;
         }}
 
-        /* Section kicker label */
+        /* Section kicker */
         .sec-kicker {{
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.68rem;
+            font-size: 0.78rem;
+            font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.12em;
             color: {PALETTE["mint"]};
-            margin-bottom: 0.1rem;
+            margin-bottom: 0.2rem;
         }}
 
-        /* Dataframe dark border polish */
+        /* Dataframe crisp container */
         [data-testid="stDataFrame"] {{
             border: 1px solid {PALETTE["border"]};
             border-radius: 14px;
             overflow: hidden;
+            font-size: 0.90rem !important;
         }}
 
-        /* Primary button mint glow */
+        /* Primary button */
         button[kind="primary"] {{
             background: linear-gradient(135deg, {PALETTE["mint"]}, {PALETTE["emerald"]}) !important;
             color: #052017 !important;
             border: none !important;
+            font-family: 'Sora', sans-serif !important;
+            font-size: 0.94rem !important;
             font-weight: 700 !important;
+            padding: 0.55rem 1.2rem !important;
             border-radius: 10px !important;
-            box-shadow: 0 6px 20px rgba(74, 240, 179, 0.24) !important;
-            transition: transform 0.16s ease, box-shadow 0.16s ease !important;
+            box-shadow: 0 6px 20px rgba(74, 240, 179, 0.26) !important;
         }}
-        button[kind="primary"]:hover {{
-            transform: translateY(-1px) !important;
-            box-shadow: 0 10px 26px rgba(74, 240, 179, 0.36) !important;
+
+        /* Responsive adjustments so nothing squashes on smaller viewports */
+        @media (max-width: 960px) {{
+            .hero-title {{ font-size: 2.05rem !important; }}
+            .hero-title em {{ font-size: 2.2rem !important; }}
+            .block-container {{ padding-left: 1rem; padding-right: 1rem; }}
+            .logic-flow {{ grid-template-columns: 1fr !important; }}
+            .logic-op {{ display: none !important; }}
         }}
 
         header[data-testid="stHeader"] {{ background: transparent; }}
@@ -432,7 +517,7 @@ def inject_css() -> None:
 
 
 def render_kpi_strip(items: list[tuple[str, str, str, str]]) -> None:
-    """Render kinetic glass KPI instrument tiles: (label, value, meta, accent)."""
+    """Render high-contrast KPI tiles: (label, value, meta, accent)."""
     boxes = [
         f'<div class="kpi-tile {accent}">'
         f'<div class="kpi-label">{label}</div>'

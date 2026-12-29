@@ -77,7 +77,7 @@ def chart_sku_history_and_band(sku_hist: pd.DataFrame, aci_margin: float) -> alt
     )
     return (
         (band + rec_line + med_line + obs_pts)
-        .properties(height=305, title="Last 21 Days: Sales (dots) · True Demand Fix (gold dashed) · Safe Range (green)")
+        .properties(height=345, title="Last 21 Days: Sales (dots) · True Demand Fix (gold) · Safe Range (green)")
         .interactive()
     )
 
@@ -130,7 +130,7 @@ def chart_stacked_cost_anatomy(ab_df: pd.DataFrame, scenario: str, lens: str) ->
                 alt.Tooltip("waste_rate:Q", format=".1%", title="Spoilage %"),
             ],
         )
-        .properties(height=305, title=f"Where the Money Goes — {scen_labels.get(scenario, scenario)}")
+        .properties(height=335, title=f"Where the Money Goes — {scen_labels.get(scenario, scenario)}")
     )
 
 
@@ -167,7 +167,7 @@ def chart_shelf_life_crossover(p5_cap_df: pd.DataFrame) -> alt.Chart:
                 alt.Tooltip("waste_rate:Q", format=".1%", title="Spoilage %"),
             ],
         )
-        .properties(height=305, title="Why the Freshness Limit Matters on 1–2 Day Produce")
+        .properties(height=335, title="Why the Freshness Limit Matters on 1–2 Day Produce")
     )
 
 
@@ -201,7 +201,7 @@ def chart_p1_recovery(rec_df: pd.DataFrame) -> alt.Chart:
                 alt.Tooltip("daily_bias:Q", format="+.1%", title="Under / Over guess"),
             ],
         )
-        .properties(height=195, title="How Well We Guess Hidden Demand (4,696 test days)")
+        .properties(height=230, title="How Well We Guess Hidden Demand (4,696 test days)")
     )
     bias_chart = (
         alt.Chart(df)
@@ -222,7 +222,7 @@ def chart_p1_recovery(rec_df: pd.DataFrame) -> alt.Chart:
                 alt.Tooltip("daily_bias:Q", format="+.1%", title="Under / Over guess"),
             ],
         )
-        .properties(height=195, title="Under-Guessing Fixed")
+        .properties(height=230, title="Under-Guessing Fixed")
     )
     return alt.hconcat(err_chart, bias_chart).resolve_scale(y="shared")
 
@@ -259,5 +259,5 @@ def chart_delay_shock(delay_df: pd.DataFrame) -> alt.Chart:
     )
     return (
         (bars + line + rule + thresh)
-        .properties(height=255, title="Late Trucks Starting Day 30 (1.2d → 4.4d) · Alert Trips at 1.95 Days")
+        .properties(height=285, title="Late Trucks Starting Day 30 (1.2d → 4.4d) · Alert Trips at 1.95 Days")
     )
