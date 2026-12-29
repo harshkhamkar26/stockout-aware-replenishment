@@ -1,0 +1,302 @@
+{
+  "p5_perishable_cap_sweep": [
+    {
+      "shelf_life_days": 1,
+      "policy": "exp1_raw_baseline",
+      "fill_rate": 0.6587,
+      "waste_rate": 1.0013,
+      "cost_per_unit": 1.6835,
+      "total_cost": 4973.21
+    },
+    {
+      "shelf_life_days": 1,
+      "policy": "exp4_mc_uncapped",
+      "fill_rate": 0.6819,
+      "waste_rate": 2.1935,
+      "cost_per_unit": 2.4501,
+      "total_cost": 7237.85
+    },
+    {
+      "shelf_life_days": 1,
+      "policy": "exp4_mc_cap_1x_sl_q75",
+      "fill_rate": 0.7115,
+      "waste_rate": 0.8127,
+      "cost_per_unit": 1.4438,
+      "total_cost": 4265.29
+    },
+    {
+      "shelf_life_days": 1,
+      "policy": "exp4_mc_cap_1x_sl_q50",
+      "fill_rate": 0.6661,
+      "waste_rate": 0.5762,
+      "cost_per_unit": 1.3855,
+      "total_cost": 4092.98
+    },
+    {
+      "shelf_life_days": 1,
+      "policy": "exp4_mc_cap_0.75x_sl_q50",
+      "fill_rate": 0.5835,
+      "waste_rate": 0.3572,
+      "cost_per_unit": 1.4581,
+      "total_cost": 4307.35
+    },
+    {
+      "shelf_life_days": 2,
+      "policy": "exp1_raw_baseline",
+      "fill_rate": 0.8409,
+      "waste_rate": 0.1592,
+      "cost_per_unit": 0.6369,
+      "total_cost": 1881.51
+    },
+    {
+      "shelf_life_days": 2,
+      "policy": "exp4_mc_uncapped",
+      "fill_rate": 0.9272,
+      "waste_rate": 0.5687,
+      "cost_per_unit": 0.7996,
+      "total_cost": 2362.02
+    },
+    {
+      "shelf_life_days": 2,
+      "policy": "exp4_mc_cap_1x_sl_q75",
+      "fill_rate": 0.9291,
+      "waste_rate": 0.5524,
+      "cost_per_unit": 0.7789,
+      "total_cost": 2301.06
+    },
+    {
+      "shelf_life_days": 2,
+      "policy": "exp4_mc_cap_1x_sl_q50",
+      "fill_rate": 0.9297,
+      "waste_rate": 0.516,
+      "cost_per_unit": 0.742,
+      "total_cost": 2192.0
+    },
+    {
+      "shelf_life_days": 2,
+      "policy": "exp4_mc_cap_0.75x_sl_q50",
+      "fill_rate": 0.9273,
+      "waste_rate": 0.4455,
+      "cost_per_unit": 0.6782,
+      "total_cost": 2003.58
+    },
+    {
+      "shelf_life_days": 3,
+      "policy": "exp1_raw_baseline",
+      "fill_rate": 0.859,
+      "waste_rate": 0.0448,
+      "cost_per_unit": 0.4929,
+      "total_cost": 1456.24
+    },
+    {
+      "shelf_life_days": 3,
+      "policy": "exp4_mc_uncapped",
+      "fill_rate": 0.9636,
+      "waste_rate": 0.2184,
+      "cost_per_unit": 0.3959,
+      "total_cost": 1169.48
+    },
+    {
+      "shelf_life_days": 3,
+      "policy": "exp4_mc_cap_1x_sl_q75",
+      "fill_rate": 0.9635,
+      "waste_rate": 0.2184,
+      "cost_per_unit": 0.3961,
+      "total_cost": 1170.18
+    },
+    {
+      "shelf_life_days": 3,
+      "policy": "exp4_mc_cap_1x_sl_q50",
+      "fill_rate": 0.9641,
+      "waste_rate": 0.2166,
+      "cost_per_unit": 0.3925,
+      "total_cost": 1159.64
+    },
+    {
+      "shelf_life_days": 3,
+      "policy": "exp4_mc_cap_0.75x_sl_q50",
+      "fill_rate": 0.9639,
+      "waste_rate": 0.2101,
+      "cost_per_unit": 0.3861,
+      "total_cost": 1140.45
+    },
+    {
+      "shelf_life_days": 5,
+      "policy": "exp1_raw_baseline",
+      "fill_rate": 0.8624,
+      "waste_rate": 0.0074,
+      "cost_per_unit": 0.4532,
+      "total_cost": 1338.82
+    },
+    {
+      "shelf_life_days": 5,
+      "policy": "exp4_mc_uncapped",
+      "fill_rate": 0.9751,
+      "waste_rate": 0.0514,
+      "cost_per_unit": 0.2142,
+      "total_cost": 632.89
+    },
+    {
+      "shelf_life_days": 5,
+      "policy": "exp4_mc_cap_1x_sl_q75",
+      "fill_rate": 0.9751,
+      "waste_rate": 0.0514,
+      "cost_per_unit": 0.2142,
+      "total_cost": 632.88
+    },
+    {
+      "shelf_life_days": 5,
+      "policy": "exp4_mc_cap_1x_sl_q50",
+      "fill_rate": 0.9751,
+      "waste_rate": 0.0514,
+      "cost_per_unit": 0.2142,
+      "total_cost": 632.86
+    },
+    {
+      "shelf_life_days": 5,
+      "policy": "exp4_mc_cap_0.75x_sl_q50",
+      "fill_rate": 0.9751,
+      "waste_rate": 0.0512,
+      "cost_per_unit": 0.214,
+      "total_cost": 632.31
+    },
+    {
+      "shelf_life_days": 7,
+      "policy": "exp1_raw_baseline",
+      "fill_rate": 0.8627,
+      "waste_rate": 0.0032,
+      "cost_per_unit": 0.449,
+      "total_cost": 1326.32
+    },
+    {
+      "shelf_life_days": 7,
+      "policy": "exp4_mc_uncapped",
+      "fill_rate": 0.9774,
+      "waste_rate": 0.0213,
+      "cost_per_unit": 0.1809,
+      "total_cost": 534.51
+    },
+    {
+      "shelf_life_days": 7,
+      "policy": "exp4_mc_cap_1x_sl_q75",
+      "fill_rate": 0.9774,
+      "waste_rate": 0.0213,
+      "cost_per_unit": 0.1809,
+      "total_cost": 534.51
+    },
+    {
+      "shelf_life_days": 7,
+      "policy": "exp4_mc_cap_1x_sl_q50",
+      "fill_rate": 0.9774,
+      "waste_rate": 0.0213,
+      "cost_per_unit": 0.1809,
+      "total_cost": 534.46
+    },
+    {
+      "shelf_life_days": 7,
+      "policy": "exp4_mc_cap_0.75x_sl_q50",
+      "fill_rate": 0.9774,
+      "waste_rate": 0.0213,
+      "cost_per_unit": 0.1809,
+      "total_cost": 534.45
+    }
+  ],
+  "p6_constrained_allocation": [
+    {
+      "constraint_regime": "relaxed_100pct",
+      "solver": "greedy_priority_rule",
+      "n_funded_skus": 400,
+      "qty_fill_share": 1.0,
+      "budget_used": 1724.632,
+      "budget_limit": 1724.632,
+      "space_used": 1000.41,
+      "space_limit": 1000.41,
+      "expected_net_benefit": 1725.8901,
+      "milp_lift_vs_greedy_pct": 0.0
+    },
+    {
+      "constraint_regime": "relaxed_100pct",
+      "solver": "scipy.optimize.milp (HiGHS)",
+      "n_funded_skus": 400,
+      "qty_fill_share": 1.0,
+      "budget_used": 1724.632,
+      "budget_limit": 1724.632,
+      "space_used": 1000.41,
+      "space_limit": 1000.41,
+      "expected_net_benefit": 1725.8901,
+      "milp_lift_vs_greedy_pct": 0.0
+    },
+    {
+      "constraint_regime": "moderate_70b_75s",
+      "solver": "greedy_priority_rule",
+      "n_funded_skus": 225,
+      "qty_fill_share": 0.7522,
+      "budget_used": 1207.242,
+      "budget_limit": 1207.242,
+      "space_used": 730.434,
+      "space_limit": 750.308,
+      "expected_net_benefit": 1367.6761,
+      "milp_lift_vs_greedy_pct": 0.0
+    },
+    {
+      "constraint_regime": "moderate_70b_75s",
+      "solver": "scipy.optimize.milp (HiGHS)",
+      "n_funded_skus": 379,
+      "qty_fill_share": 0.7517,
+      "budget_used": 1207.242,
+      "budget_limit": 1207.242,
+      "space_used": 748.82,
+      "space_limit": 750.308,
+      "expected_net_benefit": 1514.5858,
+      "milp_lift_vs_greedy_pct": 10.74
+    },
+    {
+      "constraint_regime": "tight_45b_50s",
+      "solver": "greedy_priority_rule",
+      "n_funded_skus": 112,
+      "qty_fill_share": 0.5126,
+      "budget_used": 776.084,
+      "budget_limit": 776.084,
+      "space_used": 496.738,
+      "space_limit": 500.205,
+      "expected_net_benefit": 977.7696,
+      "milp_lift_vs_greedy_pct": 0.0
+    },
+    {
+      "constraint_regime": "tight_45b_50s",
+      "solver": "scipy.optimize.milp (HiGHS)",
+      "n_funded_skus": 284,
+      "qty_fill_share": 0.5174,
+      "budget_used": 776.084,
+      "budget_limit": 776.084,
+      "space_used": 500.205,
+      "space_limit": 500.205,
+      "expected_net_benefit": 1174.5857,
+      "milp_lift_vs_greedy_pct": 20.13
+    },
+    {
+      "constraint_regime": "crisis_30b_35s",
+      "solver": "greedy_priority_rule",
+      "n_funded_skus": 57,
+      "qty_fill_share": 0.3485,
+      "budget_used": 517.39,
+      "budget_limit": 517.39,
+      "space_used": 337.373,
+      "space_limit": 350.144,
+      "expected_net_benefit": 697.6199,
+      "milp_lift_vs_greedy_pct": 0.0
+    },
+    {
+      "constraint_regime": "crisis_30b_35s",
+      "solver": "scipy.optimize.milp (HiGHS)",
+      "n_funded_skus": 208,
+      "qty_fill_share": 0.3704,
+      "budget_used": 517.39,
+      "budget_limit": 517.39,
+      "space_used": 350.144,
+      "space_limit": 350.144,
+      "expected_net_benefit": 891.4725,
+      "milp_lift_vs_greedy_pct": 27.79
+    }
+  ]
+}

@@ -1,0 +1,516 @@
+{
+  "frn50k": {
+    "temporal_separation_ok": true,
+    "series_overlap_train_eval": 50000,
+    "series_with_zero_stockouts_in_train": 0,
+    "train_days_per_series_min_med_max": [
+      90,
+      90,
+      90
+    ],
+    "stockout_day_rate_quantiles": {
+      "0.0": 0.0556,
+      "0.1": 0.2778,
+      "0.25": 0.3444,
+      "0.5": 0.4222,
+      "0.75": 0.5222,
+      "0.9": 0.6444,
+      "1.0": 1.0
+    },
+    "mean_daily_sale_quantiles": {
+      "0.0": 0.222,
+      "0.1": 0.4338,
+      "0.25": 0.4942,
+      "0.5": 0.6578,
+      "0.75": 1.0544,
+      "0.9": 1.8222,
+      "1.0": 19.0744
+    },
+    "train_validation": {
+      "passed": false,
+      "checks": {
+        "schema": {
+          "ok": true,
+          "missing_columns": [],
+          "extra_columns": []
+        },
+        "nulls": {
+          "ok": true,
+          "total_nulls": 0,
+          "by_column": {}
+        },
+        "duplicates": {
+          "ok": true,
+          "duplicate_key_rows": 0
+        },
+        "value_ranges": {
+          "ok": false,
+          "negative_sale_amount_rows": 0,
+          "stock_hour6_22_cnt_outside_0_16": 0,
+          "non_positive_discount_rows": 16039,
+          "discount_gt_1_rows": 34
+        },
+        "hourly_sequences": {
+          "ok": true,
+          "sample_rows_checked": 50000,
+          "hours_sale_length": 24,
+          "hours_stock_status_length": 24,
+          "negative_hourly_sale_cells": 0,
+          "invalid_stock_status_cells": 0,
+          "stock_hour6_22_cnt_mismatch_rows": 0,
+          "sale_amount_vs_hourly_sum_gt_tol_rows": 0,
+          "max_abs_sale_sum_diff": 7.105427357601002e-15,
+          "positive_sale_while_stock_status_1_cells": 8640,
+          "positive_sale_while_oos_share_of_oos_cells": 0.028762608608808547
+        }
+      }
+    },
+    "eval_validation": {
+      "passed": false,
+      "checks": {
+        "schema": {
+          "ok": true,
+          "missing_columns": [],
+          "extra_columns": []
+        },
+        "nulls": {
+          "ok": true,
+          "total_nulls": 0,
+          "by_column": {}
+        },
+        "duplicates": {
+          "ok": true,
+          "duplicate_key_rows": 0
+        },
+        "value_ranges": {
+          "ok": false,
+          "negative_sale_amount_rows": 0,
+          "stock_hour6_22_cnt_outside_0_16": 0,
+          "non_positive_discount_rows": 1300,
+          "discount_gt_1_rows": 0
+        },
+        "hourly_sequences": {
+          "ok": true,
+          "sample_rows_checked": 50000,
+          "hours_sale_length": 24,
+          "hours_stock_status_length": 24,
+          "negative_hourly_sale_cells": 0,
+          "invalid_stock_status_cells": 0,
+          "stock_hour6_22_cnt_mismatch_rows": 0,
+          "sale_amount_vs_hourly_sum_gt_tol_rows": 0,
+          "max_abs_sale_sum_diff": 7.105427357601002e-15,
+          "positive_sale_while_stock_status_1_cells": 8556,
+          "positive_sale_while_oos_share_of_oos_cells": 0.03132688927943761
+        }
+      }
+    },
+    "train_summary": {
+      "n_rows": 4500000,
+      "n_series": 50000,
+      "n_cities": 18,
+      "n_stores": 898,
+      "n_management_groups": 7,
+      "n_first_categories": 32,
+      "n_second_categories": 84,
+      "n_third_categories": 233,
+      "n_products": 865,
+      "date_min": "2024-03-28",
+      "date_max": "2024-06-25",
+      "n_unique_dates": 90,
+      "sale_amount": {
+        "min": 0.0,
+        "p10": 0.2,
+        "median": 0.7,
+        "mean": 0.9985912860000001,
+        "p90": 2.0,
+        "p99": 5.8,
+        "max": 44.9,
+        "zero_share": 0.04461333333333333,
+        "min_positive": 0.06,
+        "smallest_unique_positives_sample": [
+          0.07,
+          0.08,
+          0.1,
+          0.14,
+          0.15,
+          0.16,
+          0.17,
+          0.18,
+          0.2,
+          0.21,
+          0.22,
+          0.23,
+          0.24,
+          0.25,
+          0.26
+        ]
+      },
+      "stockouts": {
+        "any_stockout_day_share_6_22": 0.442668,
+        "full_stockout_day_share_6_22": 0.040398,
+        "mean_stock_hour6_22_cnt": 3.1803413333333332,
+        "hourly_cell_oos_rate_0_23": 0.250325,
+        "hourly_cell_oos_rate_6_22": 0.20029125,
+        "hourly_oos_rate_by_hour": [
+          0.4117,
+          0.4011,
+          0.3754,
+          0.3295,
+          0.267,
+          0.1752,
+          0.0637,
+          0.0511,
+          0.058,
+          0.0727,
+          0.0951,
+          0.1234,
+          0.1493,
+          0.1681,
+          0.1807,
+          0.2,
+          0.2406,
+          0.2959,
+          0.3381,
+          0.3663,
+          0.3893,
+          0.4125,
+          0.4222,
+          0.421
+        ],
+        "hourly_mean_sale_instock_by_hour": [
+          0.01052,
+          0.00607,
+          0.00353,
+          0.00257,
+          0.00294,
+          0.01132,
+          0.03281,
+          0.0629,
+          0.09678,
+          0.11312,
+          0.10791,
+          0.08127,
+          0.06136,
+          0.05913,
+          0.07054,
+          0.09302,
+          0.10419,
+          0.08041,
+          0.05603,
+          0.04389,
+          0.03865,
+          0.02264,
+          0.01429,
+          0.00796
+        ]
+      },
+      "covariates": {
+        "discount_lt_1_share": 0.5145486666666667,
+        "discount_min": 0.0,
+        "discount_median": 0.989,
+        "discount_max": 1.088,
+        "holiday_flag_share": 0.34444444444444444,
+        "activity_flag_share": 0.3784206666666667,
+        "precpt_gt_0_share": 0.9981437777777777,
+        "temp_min_mean_max": [
+          12.06,
+          22.28,
+          30.88
+        ]
+      }
+    },
+    "eval_summary": {
+      "n_rows": 350000,
+      "n_series": 50000,
+      "n_cities": 18,
+      "n_stores": 898,
+      "n_management_groups": 7,
+      "n_first_categories": 32,
+      "n_second_categories": 84,
+      "n_third_categories": 233,
+      "n_products": 865,
+      "date_min": "2024-06-26",
+      "date_max": "2024-07-02",
+      "n_unique_dates": 7,
+      "sale_amount": {
+        "min": 0.0,
+        "p10": 0.2,
+        "median": 0.8,
+        "mean": 1.193052922857143,
+        "p90": 2.4,
+        "p99": 7.3,
+        "max": 49.9,
+        "zero_share": 0.041608571428571425,
+        "min_positive": 0.06,
+        "smallest_unique_positives_sample": [
+          0.07,
+          0.08,
+          0.1,
+          0.14,
+          0.15,
+          0.17,
+          0.18,
+          0.2,
+          0.24,
+          0.25,
+          0.26,
+          0.27,
+          0.28,
+          0.29,
+          0.3
+        ]
+      },
+      "stockouts": {
+        "any_stockout_day_share_6_22": 0.40982285714285716,
+        "full_stockout_day_share_6_22": 0.03583142857142857,
+        "mean_stock_hour6_22_cnt": 2.8972314285714287,
+        "hourly_cell_oos_rate_0_23": 0.2276,
+        "hourly_cell_oos_rate_6_22": 0.1810625,
+        "hourly_oos_rate_by_hour": [
+          0.3736,
+          0.3649,
+          0.3411,
+          0.3013,
+          0.2511,
+          0.1609,
+          0.0553,
+          0.0439,
+          0.0498,
+          0.064,
+          0.0852,
+          0.1115,
+          0.1357,
+          0.1528,
+          0.1655,
+          0.1837,
+          0.2163,
+          0.2661,
+          0.3053,
+          0.3319,
+          0.354,
+          0.376,
+          0.3855,
+          0.3869
+        ],
+        "hourly_mean_sale_instock_by_hour": [
+          0.0131,
+          0.00743,
+          0.00428,
+          0.00303,
+          0.00369,
+          0.01306,
+          0.03628,
+          0.07232,
+          0.1142,
+          0.13777,
+          0.13263,
+          0.09533,
+          0.07085,
+          0.06645,
+          0.07923,
+          0.1068,
+          0.12247,
+          0.09496,
+          0.06624,
+          0.05333,
+          0.04835,
+          0.02857,
+          0.01815,
+          0.01063
+        ]
+      },
+      "covariates": {
+        "discount_lt_1_share": 0.49298285714285717,
+        "discount_min": 0.0,
+        "discount_median": 1.0,
+        "discount_max": 1.0,
+        "holiday_flag_share": 0.2857142857142857,
+        "activity_flag_share": 0.3296914285714286,
+        "precpt_gt_0_share": 1.0,
+        "temp_min_mean_max": [
+          26.4,
+          29.01,
+          32.29
+        ]
+      }
+    },
+    "subset_summary": {
+      "n_series": 400,
+      "n_train_rows": 36000,
+      "n_eval_rows": 2800,
+      "n_stores": 308,
+      "n_products": 198,
+      "n_first_categories": 25,
+      "strata_counts": {
+        "high_volume__heavy_censoring": 67,
+        "high_volume__moderate_censoring": 66,
+        "low_volume__heavy_censoring": 67,
+        "low_volume__moderate_censoring": 67,
+        "mid_volume__heavy_censoring": 67,
+        "mid_volume__moderate_censoring": 66
+      },
+      "train_any_stockout_day_share": 0.33552777777777776,
+      "eval_any_stockout_day_share": 0.3246428571428571,
+      "train_fully_instock_day_share": 0.6644722222222222,
+      "eval_fully_instock_day_share": 0.6753571428571429,
+      "train_mean_daily_sale": 0.9190708333333334,
+      "train_zero_sale_day_share": 0.07197222222222223
+    }
+  },
+  "frnlt_eval_sample": {
+    "validation": {
+      "passed": true,
+      "checks": {
+        "schema": {
+          "ok": true,
+          "missing_columns": [],
+          "extra_columns": []
+        },
+        "nulls": {
+          "ok": true,
+          "total_nulls": 0,
+          "by_column": {}
+        },
+        "duplicates": {
+          "ok": true,
+          "duplicate_key_rows": 0
+        },
+        "value_ranges": {
+          "ok": true,
+          "negative_sale_amount_rows": 0,
+          "stock_hour6_22_cnt_outside_0_16": 0,
+          "non_positive_discount_rows": 0,
+          "discount_gt_1_rows": 0
+        },
+        "hourly_sequences": {
+          "ok": true,
+          "sample_rows_checked": 20000,
+          "hours_sale_length": 24,
+          "hours_stock_status_length": 24,
+          "negative_hourly_sale_cells": 0,
+          "invalid_stock_status_cells": 0,
+          "stock_hour6_22_cnt_mismatch_rows": 0,
+          "sale_amount_vs_hourly_sum_gt_tol_rows": 0,
+          "max_abs_sale_sum_diff": 1.7763568394002505e-15,
+          "positive_sale_while_stock_status_1_cells": 7671,
+          "positive_sale_while_oos_share_of_oos_cells": 0.06145797447463086
+        }
+      }
+    },
+    "summary": {
+      "n_rows": 70000,
+      "n_series": 10000,
+      "n_cities": 18,
+      "n_stores": 982,
+      "n_management_groups": 7,
+      "n_first_categories": 27,
+      "n_second_categories": 53,
+      "n_third_categories": 114,
+      "n_products": 287,
+      "date_min": "2025-07-14",
+      "date_max": "2025-07-20",
+      "n_unique_dates": 7,
+      "sale_amount": {
+        "min": 0.0,
+        "p10": 0.7,
+        "median": 1.6,
+        "mean": 1.825210957142857,
+        "p90": 3.2,
+        "p99": 5.8,
+        "max": 35.1,
+        "zero_share": 0.02372857142857143,
+        "min_positive": 0.06999999999999999,
+        "smallest_unique_positives_sample": [
+          0.07,
+          0.08,
+          0.1,
+          0.15,
+          0.17,
+          0.191,
+          0.194,
+          0.2,
+          0.23,
+          0.26,
+          0.27,
+          0.28,
+          0.29,
+          0.3,
+          0.315
+        ]
+      },
+      "stockouts": {
+        "any_stockout_day_share_6_22": 0.48878571428571427,
+        "full_stockout_day_share_6_22": 0.028885714285714285,
+        "mean_stock_hour6_22_cnt": 3.1258285714285714,
+        "hourly_cell_oos_rate_0_23": 0.2600354166666667,
+        "hourly_cell_oos_rate_6_22": 0.194715625,
+        "hourly_oos_rate_by_hour": [
+          0.4674,
+          0.4576,
+          0.4285,
+          0.3718,
+          0.2997,
+          0.1741,
+          0.0457,
+          0.0379,
+          0.0432,
+          0.0534,
+          0.071,
+          0.094,
+          0.1186,
+          0.1378,
+          0.1547,
+          0.1817,
+          0.235,
+          0.3073,
+          0.3632,
+          0.3966,
+          0.426,
+          0.4494,
+          0.4625,
+          0.4638
+        ],
+        "hourly_mean_sale_instock_by_hour": [
+          0.02135,
+          0.01221,
+          0.00723,
+          0.00501,
+          0.00542,
+          0.02385,
+          0.06321,
+          0.12015,
+          0.18494,
+          0.22867,
+          0.21448,
+          0.14657,
+          0.10357,
+          0.0965,
+          0.11583,
+          0.16262,
+          0.1797,
+          0.13696,
+          0.08728,
+          0.06609,
+          0.05841,
+          0.03821,
+          0.02551,
+          0.02226
+        ]
+      },
+      "covariates": {
+        "discount_lt_1_share": 0.47187142857142855,
+        "discount_min": 0.3,
+        "discount_median": 1.0,
+        "discount_max": 1.0,
+        "holiday_flag_share": 0.2857142857142857,
+        "activity_flag_share": 0.2739,
+        "precpt_gt_0_share": 1.0,
+        "temp_min_mean_max": [
+          26.98,
+          29.42,
+          30.96
+        ]
+      }
+    }
+  }
+}

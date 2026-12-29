@@ -1,0 +1,301 @@
+{
+  "fit_dates": [
+    "2024-03-28",
+    "2024-06-04"
+  ],
+  "val_dates": [
+    "2024-06-05",
+    "2024-06-25"
+  ],
+  "eval_split_touched": false,
+  "selection_bias_check": {
+    "val_total_rows": 8400,
+    "val_fully_instock_all24h_rows": 4696,
+    "val_fully_instock_6_22_rows": 5811,
+    "val_instock_all24h_mean_sale": 1.0375340715502557,
+    "val_stockout_mean_sale": 0.95661717062635,
+    "val_instock_discount_lt_1_share": 0.6179727427597955,
+    "val_stockout_discount_lt_1_share": 0.5720842332613391,
+    "val_instock_activity_share": 0.405664395229983,
+    "val_stockout_activity_share": 0.43115550755939525
+  },
+  "severity_counts": {
+    "full_day_16h": 852,
+    "moderate_1_7h": 2425,
+    "severe_8_15h": 1419
+  },
+  "overall_metrics": [
+    {
+      "method": "raw_sales",
+      "daily_wape": 0.5016,
+      "daily_bias": -0.5016,
+      "daily_mae": 0.5204,
+      "daily_rmse": 0.888,
+      "hidden_hour_wape": 1.0,
+      "hidden_hour_bias": -1.0,
+      "hidden_hour_mae": 0.0401,
+      "n_days": 4696
+    },
+    {
+      "method": "intraday_profile",
+      "daily_wape": 0.3013,
+      "daily_bias": -0.0275,
+      "daily_mae": 0.3126,
+      "daily_rmse": 0.5223,
+      "hidden_hour_wape": 1.2159,
+      "hidden_hour_bias": -0.0548,
+      "hidden_hour_mae": 0.0487,
+      "n_days": 4696
+    },
+    {
+      "method": "lgbm_direct",
+      "daily_wape": 0.2639,
+      "daily_bias": 0.0356,
+      "daily_mae": 0.2739,
+      "daily_rmse": 0.4471,
+      "hidden_hour_wape": 1.2465,
+      "hidden_hour_bias": 0.071,
+      "hidden_hour_mae": 0.05,
+      "n_days": 4696
+    },
+    {
+      "method": "lgbm_hybrid",
+      "daily_wape": 0.2642,
+      "daily_bias": 0.0216,
+      "daily_mae": 0.2741,
+      "daily_rmse": 0.4478,
+      "hidden_hour_wape": 1.228,
+      "hidden_hour_bias": 0.043,
+      "hidden_hour_mae": 0.0492,
+      "n_days": 4696
+    }
+  ],
+  "segment_metrics": [
+    {
+      "method": "raw_sales",
+      "segment_type": "severity",
+      "segment": "full_day_16h",
+      "n_days": 852,
+      "daily_wape": 0.9994,
+      "daily_bias": -0.9994,
+      "daily_mae": 1.0277
+    },
+    {
+      "method": "raw_sales",
+      "segment_type": "severity",
+      "segment": "moderate_1_7h",
+      "n_days": 2425,
+      "daily_wape": 0.2379,
+      "daily_bias": -0.2379,
+      "daily_mae": 0.2442
+    },
+    {
+      "method": "raw_sales",
+      "segment_type": "severity",
+      "segment": "severe_8_15h",
+      "n_days": 1419,
+      "daily_wape": 0.6478,
+      "daily_bias": -0.6478,
+      "daily_mae": 0.6877
+    },
+    {
+      "method": "raw_sales",
+      "segment_type": "volume_tier",
+      "segment": "high",
+      "n_days": 1634,
+      "daily_wape": 0.5012,
+      "daily_bias": -0.5012,
+      "daily_mae": 0.8995
+    },
+    {
+      "method": "raw_sales",
+      "segment_type": "volume_tier",
+      "segment": "low",
+      "n_days": 1576,
+      "daily_wape": 0.5167,
+      "daily_bias": -0.5167,
+      "daily_mae": 0.2848
+    },
+    {
+      "method": "raw_sales",
+      "segment_type": "volume_tier",
+      "segment": "mid",
+      "n_days": 1486,
+      "daily_wape": 0.4904,
+      "daily_bias": -0.4904,
+      "daily_mae": 0.3534
+    },
+    {
+      "method": "intraday_profile",
+      "segment_type": "severity",
+      "segment": "full_day_16h",
+      "n_days": 852,
+      "daily_wape": 0.454,
+      "daily_bias": -0.1006,
+      "daily_mae": 0.4669
+    },
+    {
+      "method": "intraday_profile",
+      "segment_type": "severity",
+      "segment": "moderate_1_7h",
+      "n_days": 2425,
+      "daily_wape": 0.1782,
+      "daily_bias": -0.0069,
+      "daily_mae": 0.183
+    },
+    {
+      "method": "intraday_profile",
+      "segment_type": "severity",
+      "segment": "severe_8_15h",
+      "n_days": 1419,
+      "daily_wape": 0.4159,
+      "daily_bias": -0.019,
+      "daily_mae": 0.4415
+    },
+    {
+      "method": "intraday_profile",
+      "segment_type": "volume_tier",
+      "segment": "high",
+      "n_days": 1634,
+      "daily_wape": 0.2543,
+      "daily_bias": -0.0257,
+      "daily_mae": 0.4565
+    },
+    {
+      "method": "intraday_profile",
+      "segment_type": "volume_tier",
+      "segment": "low",
+      "n_days": 1576,
+      "daily_wape": 0.3913,
+      "daily_bias": -0.0452,
+      "daily_mae": 0.2156
+    },
+    {
+      "method": "intraday_profile",
+      "segment_type": "volume_tier",
+      "segment": "mid",
+      "n_days": 1486,
+      "daily_wape": 0.3569,
+      "daily_bias": -0.018,
+      "daily_mae": 0.2572
+    },
+    {
+      "method": "lgbm_direct",
+      "segment_type": "severity",
+      "segment": "full_day_16h",
+      "n_days": 852,
+      "daily_wape": 0.4377,
+      "daily_bias": 0.0632,
+      "daily_mae": 0.4501
+    },
+    {
+      "method": "lgbm_direct",
+      "segment_type": "severity",
+      "segment": "moderate_1_7h",
+      "n_days": 2425,
+      "daily_wape": 0.1662,
+      "daily_bias": 0.0176,
+      "daily_mae": 0.1707
+    },
+    {
+      "method": "lgbm_direct",
+      "segment_type": "severity",
+      "segment": "severe_8_15h",
+      "n_days": 1419,
+      "daily_wape": 0.3244,
+      "daily_bias": 0.0493,
+      "daily_mae": 0.3444
+    },
+    {
+      "method": "lgbm_direct",
+      "segment_type": "volume_tier",
+      "segment": "high",
+      "n_days": 1634,
+      "daily_wape": 0.2305,
+      "daily_bias": 0.0301,
+      "daily_mae": 0.4138
+    },
+    {
+      "method": "lgbm_direct",
+      "segment_type": "volume_tier",
+      "segment": "low",
+      "n_days": 1576,
+      "daily_wape": 0.3277,
+      "daily_bias": 0.0088,
+      "daily_mae": 0.1806
+    },
+    {
+      "method": "lgbm_direct",
+      "segment_type": "volume_tier",
+      "segment": "mid",
+      "n_days": 1486,
+      "daily_wape": 0.3037,
+      "daily_bias": 0.0722,
+      "daily_mae": 0.2189
+    },
+    {
+      "method": "lgbm_hybrid",
+      "segment_type": "severity",
+      "segment": "full_day_16h",
+      "n_days": 852,
+      "daily_wape": 0.4368,
+      "daily_bias": 0.0628,
+      "daily_mae": 0.4492
+    },
+    {
+      "method": "lgbm_hybrid",
+      "segment_type": "severity",
+      "segment": "moderate_1_7h",
+      "n_days": 2425,
+      "daily_wape": 0.1673,
+      "daily_bias": 0.0041,
+      "daily_mae": 0.1718
+    },
+    {
+      "method": "lgbm_hybrid",
+      "segment_type": "severity",
+      "segment": "severe_8_15h",
+      "n_days": 1419,
+      "daily_wape": 0.324,
+      "daily_bias": 0.0264,
+      "daily_mae": 0.344
+    },
+    {
+      "method": "lgbm_hybrid",
+      "segment_type": "volume_tier",
+      "segment": "high",
+      "n_days": 1634,
+      "daily_wape": 0.2228,
+      "daily_bias": 0.0166,
+      "daily_mae": 0.4
+    },
+    {
+      "method": "lgbm_hybrid",
+      "segment_type": "volume_tier",
+      "segment": "low",
+      "n_days": 1576,
+      "daily_wape": 0.3444,
+      "daily_bias": 0.0108,
+      "daily_mae": 0.1898
+    },
+    {
+      "method": "lgbm_hybrid",
+      "segment_type": "volume_tier",
+      "segment": "mid",
+      "n_days": 1486,
+      "daily_wape": 0.3125,
+      "daily_bias": 0.044,
+      "daily_mae": 0.2252
+    }
+  ],
+  "winner_method": "lgbm_direct",
+  "recovered_dataset_uplift_info": {
+    "train_censored_day_count": 12079,
+    "raw_mean_on_censored_days": 0.8680014901895853,
+    "intraday_mean_on_censored_days": 1.4974458270596052,
+    "lgbm_direct_mean_on_censored_days": 1.3845127594791218,
+    "lgbm_hybrid_mean_on_censored_days": 1.4763083156664758,
+    "winner_uplift_pct_overall": 19.146335420161996,
+    "winner_uplift_pct_on_censored_days": 59.50580444011937
+  }
+}

@@ -1,0 +1,9 @@
+constraint_regime,solver,n_funded_skus,qty_fill_share,budget_used,budget_limit,space_used,space_limit,expected_net_benefit,milp_lift_vs_greedy_pct
+relaxed_100pct,greedy_priority_rule,400,1.0,1724.632,1724.632,1000.41,1000.41,1725.8901,0.0
+relaxed_100pct,scipy.optimize.milp (HiGHS),400,1.0,1724.632,1724.632,1000.41,1000.41,1725.8901,0.0
+moderate_70b_75s,greedy_priority_rule,225,0.7522,1207.242,1207.242,730.434,750.308,1367.6761,0.0
+moderate_70b_75s,scipy.optimize.milp (HiGHS),379,0.7517,1207.242,1207.242,748.82,750.308,1514.5858,10.74
+tight_45b_50s,greedy_priority_rule,112,0.5126,776.084,776.084,496.738,500.205,977.7696,0.0
+tight_45b_50s,scipy.optimize.milp (HiGHS),284,0.5174,776.084,776.084,500.205,500.205,1174.5857,20.13
+crisis_30b_35s,greedy_priority_rule,57,0.3485,517.39,517.39,337.373,350.144,697.6199,0.0
+crisis_30b_35s,scipy.optimize.milp (HiGHS),208,0.3704,517.39,517.39,350.144,350.144,891.4725,27.79

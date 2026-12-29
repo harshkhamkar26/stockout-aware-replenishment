@@ -1,0 +1,10 @@
+scenario,experiment,fill_rate,stockout_day_rate,waste_rate,cost_per_unit_demand,total_cost
+calm,exp1_raw_baseline,0.9733,0.0743,0.0611,0.1895,538.51
+calm,exp4_raw_quantile_uncertainty,0.9955,0.0154,0.0975,0.1703,483.96
+calm,exp4_rec_quantile_uncertainty,0.9971,0.0118,0.1213,0.1969,559.63
+variable,exp1_raw_baseline,0.8625,0.2421,0.0571,0.4963,1410.59
+variable,exp4_raw_quantile_uncertainty,0.9478,0.0896,0.1604,0.3733,1060.84
+variable,exp4_rec_quantile_uncertainty,0.9575,0.0725,0.2209,0.4137,1175.84
+disrupted,exp1_raw_baseline,0.5913,0.5089,0.0481,1.2708,3611.77
+disrupted,exp4_raw_quantile_uncertainty,0.8678,0.1775,0.3835,0.8077,2295.54
+disrupted,exp4_rec_quantile_uncertainty,0.878,0.1661,0.5176,0.9119,2591.66

@@ -1,0 +1,66 @@
+# Explicit Phase 1 Simulation & Experiment Configuration
+# NOTE: FreshRetailNet-50K does NOT include unit prices, costs, supplier lead times,
+# shelf life, stock on hand, or open orders. Every value below is an explicit
+# simulation assumption, NOT an observed dataset fact.
+
+dataset:
+  primary_repo: "Dingdong-Inc/FreshRetailNet-50K"
+  license: "CC BY 4.0"
+  unit_note: "sale_amount and hours_sale are globally normalized (multiplied by an undisclosed coefficient). All costs below are expressed per normalized demand unit."
+
+subset_selection:
+  random_seed: 42
+  target_series: 400
+  # Exclude sentinel/anomaly series containing discount <= 0 (e.g. SKUs 267, 589)
+  # so ultra-high-volume special-priced items do not distort WAPE or simulated cost.
+  exclude_non_positive_discount_series: true
+  # Stratified across volume tier (low/mid/high) and observed stockout-rate bucket
+  # so we preserve low-volume and heavy-stockout series (avoiding survivorship bias).
+  min_days_present: 85
+  require_eval_split: true
+  volume_quantiles: [0.33, 0.67]
+  stockout_bins:
+    - name: "low_censoring"      # < 5% of days have any stockout hour (6:00-22:00)
+      min_rate: 0.0
+      max_rate: 0.05
+    - name: "moderate_censoring" # 5% - 25% of days
+      min_rate: 0.05
+      max_rate: 0.25
+    - name: "heavy_censoring"    # >= 25% of days
+      min_rate: 0.25
+      max_rate: 1.01
+
+# Provisional simulation assumptions (to be stress-tested via sensitivity analysis in Phase 4)
+# All monetary values are in dimensionless cost units per normalized sales unit.
+costs:
+  shortage_cost_cu: 3.0          # Unmet demand penalty (lost margin + goodwill)
+  excess_waste_cost_co: 1.0      # Spoilage / disposal cost per expired normalized unit
+  holding_cost_per_day: 0.05     # Daily storage/refrigeration cost per unit on hand
+  # Implied single-period newsvendor target quantile: Cu / (Cu + Co) = 3 / (3 + 1) = 0.75
+  sensitivity_cu_co_ratios: [2.0, 3.0, 5.0, 9.0]
+
+shelf_life_days:
+  default: 3                     # Perishable baseline (fresh produce / dairy archetype)
+  sensitivity_values: [1, 2, 3, 5, 7]
+
+review_period_days: 1            # Daily replenishment decision
+
+lead_time_scenarios:
+  calm:
+    description: "Fixed 1-day supplier lead time (baseline benchmark)"
+    values_days: [1]
+    probabilities: [1.0]
+  variable:
+    description: "Stochastic 1-3 day lead time under normal variability"
+    values_days: [1, 2, 3]
+    probabilities: [0.60, 0.30, 0.10]
+  disrupted:
+    description: "Disrupted supply ('what-if' scenario, NOT a forecast)"
+    values_days: [1, 2, 3, 5, 7]
+    probabilities: [0.30, 0.25, 0.20, 0.15, 0.10]
+
+# Time-based split plan (rolling-origin validation; last eval period untouched)
+splits:
+  validation_fold_days: 7
+  num_rolling_folds: 3
+  holdout_note: "Use data/eval.parquet strictly as the untouched final test period."

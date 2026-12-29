@@ -1,0 +1,24 @@
+# Data and model artifacts (reproducible via scripts/download_data.py)
+data/raw/
+data/processed/
+*.parquet
+*.feather
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Environment and IDE
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,43 @@
+{
+  "real_validation_aci": {
+    "n_uncensored_total": 5811,
+    "raw_coverage_all_21d": 0.7245,
+    "aci_coverage_all_21d": 0.8018,
+    "raw_coverage_post_3d_warmup": 0.7282,
+    "aci_coverage_post_3d_warmup": 0.8112,
+    "raw_coverage_last_7d": 0.756,
+    "aci_coverage_last_7d": 0.8102,
+    "raw_mean_width": 1.0704,
+    "aci_mean_width": 1.2258,
+    "mean_aci_margin_post_3d": 0.079
+  },
+  "demand_spike_stress_test": {
+    "stress_test": "demand_spike_80pct",
+    "shock_day": 30,
+    "spike_multiplier": 1.8,
+    "detection_delay_days": 2,
+    "false_alarm_rate_calm": 0.0333,
+    "raw_coverage_calm": 0.9333,
+    "raw_coverage_shock_early_10d": 0.0,
+    "raw_coverage_shock_late_20d": 0.0,
+    "aci_coverage_calm": 0.9667,
+    "aci_coverage_shock_early_10d": 0.2,
+    "aci_coverage_shock_late_20d": 0.8,
+    "aci_mean_margin_late_20d": 1.3722
+  },
+  "supplier_delay_stress_test": {
+    "stress_test": "supplier_delay_shift",
+    "shock_day": 30,
+    "baseline_mean_lt_days": 1.2,
+    "post_shock_mean_lt_days": 4.433,
+    "detection_delay_days": 3,
+    "false_alarm_rate_calm": 0.0
+  },
+  "recommendations_snapshot": {
+    "date": "2024-06-25",
+    "n_rows": 1200,
+    "n_series": 400,
+    "n_drift_flagged_series": 149,
+    "drift_flagged_share": 0.3725
+  }
+}

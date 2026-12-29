@@ -1,0 +1,3 @@
+stress_test,shock_day,spike_multiplier,detection_delay_days,false_alarm_rate_calm,raw_coverage_calm,raw_coverage_shock_early_10d,raw_coverage_shock_late_20d,aci_coverage_calm,aci_coverage_shock_early_10d,aci_coverage_shock_late_20d,aci_mean_margin_late_20d,baseline_mean_lt_days,post_shock_mean_lt_days
+demand_spike_80pct,30,1.8,2,0.0333,0.9333,0.0,0.0,0.9667,0.2,0.8,1.3722,,
+supplier_delay_shift,30,,3,0.0,,,,,,,,1.2,4.433
