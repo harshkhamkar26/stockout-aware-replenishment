@@ -1,0 +1,170 @@
+{
+  "assumptions_note": "All markdown salvage (55% of Co, 65% sell-through), CO2e (1.6 kg/unit), water (180 L/unit), and case-pack (0.5 / 1.0) values are illustrative simulation assumptions.",
+  "results": [
+    {
+      "shelf_life_days": 1,
+      "policy": "baseline_ma7",
+      "fill_rate": 0.6587,
+      "expiring_units": 1948.45,
+      "dumped_units": 1948.45,
+      "co2e_kg_est": 3117.5,
+      "water_liters_est": 350721.0,
+      "total_cost": 4973.21,
+      "markdown_saving": 0.0
+    },
+    {
+      "shelf_life_days": 1,
+      "policy": "smart_capped_continuous",
+      "fill_rate": 0.6661,
+      "expiring_units": 1133.85,
+      "dumped_units": 1133.85,
+      "co2e_kg_est": 1814.2,
+      "water_liters_est": 204093.0,
+      "total_cost": 4092.98,
+      "markdown_saving": 0.0
+    },
+    {
+      "shelf_life_days": 1,
+      "policy": "smart_capped_casepack_0.5",
+      "fill_rate": 0.6741,
+      "expiring_units": 1275.6,
+      "dumped_units": 1275.6,
+      "co2e_kg_est": 2041.0,
+      "water_liters_est": 229608.0,
+      "total_cost": 4163.88,
+      "markdown_saving": 0.0
+    },
+    {
+      "shelf_life_days": 1,
+      "policy": "smart_capped_casepack_1.0",
+      "fill_rate": 0.6903,
+      "expiring_units": 1637.6,
+      "dumped_units": 1637.6,
+      "co2e_kg_est": 2620.2,
+      "water_liters_est": 294768.0,
+      "total_cost": 4381.88,
+      "markdown_saving": 0.0
+    },
+    {
+      "shelf_life_days": 1,
+      "policy": "smart_capped_plus_markdown",
+      "fill_rate": 0.6661,
+      "expiring_units": 1133.85,
+      "dumped_units": 396.85,
+      "co2e_kg_est": 635.0,
+      "water_liters_est": 71432.0,
+      "total_cost": 3687.63,
+      "markdown_saving": 405.35
+    },
+    {
+      "shelf_life_days": 2,
+      "policy": "baseline_ma7",
+      "fill_rate": 0.8409,
+      "expiring_units": 395.43,
+      "dumped_units": 395.43,
+      "co2e_kg_est": 632.7,
+      "water_liters_est": 71178.0,
+      "total_cost": 1881.51,
+      "markdown_saving": 0.0
+    },
+    {
+      "shelf_life_days": 2,
+      "policy": "smart_capped_continuous",
+      "fill_rate": 0.9297,
+      "expiring_units": 1417.2,
+      "dumped_units": 1417.2,
+      "co2e_kg_est": 2267.5,
+      "water_liters_est": 255096.0,
+      "total_cost": 2192.0,
+      "markdown_saving": 0.0
+    },
+    {
+      "shelf_life_days": 2,
+      "policy": "smart_capped_casepack_0.5",
+      "fill_rate": 0.9304,
+      "expiring_units": 1495.02,
+      "dumped_units": 1495.02,
+      "co2e_kg_est": 2392.0,
+      "water_liters_est": 269104.0,
+      "total_cost": 2268.15,
+      "markdown_saving": 0.0
+    },
+    {
+      "shelf_life_days": 2,
+      "policy": "smart_capped_casepack_1.0",
+      "fill_rate": 0.9207,
+      "expiring_units": 1581.09,
+      "dumped_units": 1581.09,
+      "co2e_kg_est": 2529.7,
+      "water_liters_est": 284596.0,
+      "total_cost": 2443.61,
+      "markdown_saving": 0.0
+    },
+    {
+      "shelf_life_days": 2,
+      "policy": "smart_capped_plus_markdown",
+      "fill_rate": 0.9297,
+      "expiring_units": 1417.2,
+      "dumped_units": 496.02,
+      "co2e_kg_est": 793.6,
+      "water_liters_est": 89284.0,
+      "total_cost": 1685.35,
+      "markdown_saving": 506.65
+    },
+    {
+      "shelf_life_days": 3,
+      "policy": "baseline_ma7",
+      "fill_rate": 0.859,
+      "expiring_units": 113.71,
+      "dumped_units": 113.71,
+      "co2e_kg_est": 181.9,
+      "water_liters_est": 20468.0,
+      "total_cost": 1456.24,
+      "markdown_saving": 0.0
+    },
+    {
+      "shelf_life_days": 3,
+      "policy": "smart_capped_continuous",
+      "fill_rate": 0.9641,
+      "expiring_units": 616.94,
+      "dumped_units": 616.94,
+      "co2e_kg_est": 987.1,
+      "water_liters_est": 111050.0,
+      "total_cost": 1159.64,
+      "markdown_saving": 0.0
+    },
+    {
+      "shelf_life_days": 3,
+      "policy": "smart_capped_casepack_0.5",
+      "fill_rate": 0.9648,
+      "expiring_units": 665.8,
+      "dumped_units": 665.8,
+      "co2e_kg_est": 1065.3,
+      "water_liters_est": 119844.0,
+      "total_cost": 1208.17,
+      "markdown_saving": 0.0
+    },
+    {
+      "shelf_life_days": 3,
+      "policy": "smart_capped_casepack_1.0",
+      "fill_rate": 0.9617,
+      "expiring_units": 741.99,
+      "dumped_units": 741.99,
+      "co2e_kg_est": 1187.2,
+      "water_liters_est": 133558.0,
+      "total_cost": 1318.13,
+      "markdown_saving": 0.0
+    },
+    {
+      "shelf_life_days": 3,
+      "policy": "smart_capped_plus_markdown",
+      "fill_rate": 0.9641,
+      "expiring_units": 616.94,
+      "dumped_units": 215.93,
+      "co2e_kg_est": 345.5,
+      "water_liters_est": 38867.0,
+      "total_cost": 939.08,
+      "markdown_saving": 220.56
+    }
+  ]
+}

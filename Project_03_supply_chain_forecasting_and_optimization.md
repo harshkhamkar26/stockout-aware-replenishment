@@ -171,9 +171,10 @@ The evaluation can be reproduced, the main workflow runs, limitations are docume
 
 ## 15. Current status
 
-- **Implemented & Verified:** All problems **P1–P7** (Phases 1–6) complete, reproducible, and verified with **`26 passed`** unit & API tests.
-- **Reports:** [phase1_audit_report.md](docs/phase1_audit_report.md), [phase2_baseline_report.md](docs/phase2_baseline_report.md), [phase3_recovery_report.md](docs/phase3_recovery_report.md), [phase4_evaluation_report.md](docs/phase4_evaluation_report.md), [phase5_drift_and_failure_report.md](docs/phase5_drift_and_failure_report.md), [phase6_extensions_report.md](docs/phase6_extensions_report.md), and [architecture_and_portfolio_summary.md](docs/architecture_and_portfolio_summary.md).
-- **Remaining optional items:** `FRN-LT` (1+ year horizon) / `Chronos-2` benchmarks (require PyTorch/GPU), live planner interviews (P7), and short demo video recording.
+- **Implemented & Verified:** **ShelfPulse** — all problems **P1–P10** (Phases 1–7) complete, reproducible, visually audited in Chrome across all 5 tabs, and verified with **`29 passed`** unit & API tests.
+- **Deployment:** Localhost only (`http://localhost:8501` Streamlit UI, `http://127.0.0.1:8008/docs` FastAPI) — intentionally not deployed to Vercel.
+- **Reports:** [phase1_audit_report.md](docs/phase1_audit_report.md) through [phase7_industry_readiness_report.md](docs/phase7_industry_readiness_report.md), [architecture_and_portfolio_summary.md](docs/architecture_and_portfolio_summary.md), [frontend_design_prompt.md](docs/frontend_design_prompt.md), and [portfolio_and_profile_kit.md](docs/portfolio_and_profile_kit.md).
+- **Future enterprise roadmap (requires external data/systems):** Cross-SKU substitution, multi-echelon DC transfers, live ERP/WMS & weather APIs, `FRN-LT` / `Chronos-2` benchmarks, and live planner interviews.
 
 ## Sources
 

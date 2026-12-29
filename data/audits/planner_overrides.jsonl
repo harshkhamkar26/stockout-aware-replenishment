@@ -1,0 +1,1 @@
+{"timestamp_utc": "2026-12-29T17:44:12.772235+00:00", "planner_id": "planner_demo", "store_id": 373, "product_id": 300, "scenario": "variable", "recommended_qty": 13.9679, "override_qty": 14.5, "delta_qty": 0.5321, "reason_code": "confirm_model", "note": ""}
