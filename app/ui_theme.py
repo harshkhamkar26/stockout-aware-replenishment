@@ -207,16 +207,45 @@ def inject_css() -> None:
             color: {PALETTE["mint"]} !important;
         }}
         [data-testid="stExpander"] summary,
+        [data-testid="stExpander"] summary:hover,
+        [data-testid="stExpander"] summary[aria-expanded="true"],
         [data-testid="stExpander"] summary p {{
             font-family: 'Sora', sans-serif !important;
             font-size: 0.96rem !important;
             font-weight: 600 !important;
             color: {PALETTE["ink"]} !important;
+            background-color: transparent !important;
         }}
         [data-testid="stExpander"] {{
-            background: rgba(18, 30, 25, 0.72) !important;
-            border: 1px solid {PALETTE["border"]} !important;
+            background: rgba(18, 30, 25, 0.82) !important;
+            border: 1px solid {PALETTE["border_strong"]} !important;
             border-radius: 14px !important;
+            overflow: hidden !important;
+        }}
+        [data-testid="stExpander"] details {{
+            background: transparent !important;
+        }}
+        [data-testid="stExpanderDetails"] {{
+            background: rgba(12, 20, 17, 0.78) !important;
+            border-top: 1px solid {PALETTE["border"]} !important;
+        }}
+        [data-testid="stTooltipHoverTarget"] svg,
+        [data-testid="stWidgetLabel"] svg {{
+            color: {PALETTE["ink_muted"]} !important;
+            fill: {PALETTE["ink_muted"]} !important;
+            opacity: 0.9 !important;
+        }}
+        input::placeholder {{
+            color: {PALETTE["ink_dim"]} !important;
+            opacity: 1 !important;
+        }}
+        /* Make code blocks seamlessly dark */
+        [data-testid="stCode"] pre,
+        [data-testid="stCodeBlock"] pre {{
+            background-color: #0D1714 !important;
+            border: 1px solid {PALETTE["border"]} !important;
+            border-radius: 10px !important;
+            color: {PALETTE["ink"]} !important;
         }}
 
         /* Dropdown menu popup */
@@ -429,12 +458,17 @@ def inject_css() -> None:
             font-weight: 600 !important;
             font-size: 0.90rem !important;
             color: {PALETTE["ink_muted"]} !important;
+            background: transparent !important;
             border: none !important;
             white-space: nowrap !important;
         }}
+        button[data-baseweb="tab"] p,
+        button[data-baseweb="tab"] span {{
+            color: inherit !important;
+        }}
         button[data-baseweb="tab"]:hover {{
             color: {PALETTE["ink"]} !important;
-            background: rgba(74, 240, 179, 0.10) !important;
+            background: rgba(74, 240, 179, 0.12) !important;
         }}
         button[data-baseweb="tab"][aria-selected="true"] {{
             background: linear-gradient(135deg, {PALETTE["mint"]}, {PALETTE["emerald"]}) !important;

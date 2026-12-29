@@ -77,7 +77,16 @@ def chart_sku_history_and_band(sku_hist: pd.DataFrame, aci_margin: float) -> alt
     )
     return (
         (band + rec_line + med_line + obs_pts)
-        .properties(height=345, title="Last 21 Days: Sales (dots) · True Demand Fix (gold) · Safe Range (green)")
+        .properties(
+            height=360,
+            title=alt.TitleParams(
+                text="Last 21 Days: Sales, True Demand & Safe Range",
+                subtitle="Green = safe range & forecast · Gold = true demand · Dots = sales",
+                subtitleColor=PALETTE["ink_muted"],
+                subtitleFont="DM Sans, sans-serif",
+                subtitleFontSize=11.5,
+            ),
+        )
         .interactive()
     )
 
@@ -149,7 +158,7 @@ def chart_shelf_life_crossover(p5_cap_df: pd.DataFrame) -> alt.Chart:
         alt.Chart(sub)
         .mark_line(strokeWidth=2.8, point=alt.OverlayMarkDef(size=78))
         .encode(
-            x=alt.X("shelf_life_days:O", title="How many days food stays fresh"),
+            x=alt.X("shelf_life_days:O", title="How many days food stays fresh", axis=alt.Axis(labelAngle=0)),
             y=alt.Y("total_cost:Q", title="Total simulated cost (lower is better)"),
             color=alt.Color(
                 "label:N",
@@ -157,7 +166,7 @@ def chart_shelf_life_crossover(p5_cap_df: pd.DataFrame) -> alt.Chart:
                     domain=list(labels.values()),
                     range=[PALETTE["slate"], PALETTE["coral"], PALETTE["mint"], PALETTE["saffron"]],
                 ),
-                title="",
+                legend=alt.Legend(orient="top", columns=2, title=None),
             ),
             tooltip=[
                 alt.Tooltip("shelf_life_days:O", title="Fresh days"),
@@ -203,12 +212,13 @@ def chart_p1_recovery(rec_df: pd.DataFrame) -> alt.Chart:
         )
         .properties(height=230, title="How Well We Guess Hidden Demand (4,696 test days)")
     )
+    zero_rule = alt.Chart(pd.DataFrame({"x": [0.0]})).mark_rule(color=PALETTE["ink"], strokeWidth=1.5, opacity=0.65).encode(x="x:Q")
     bias_chart = (
         alt.Chart(df)
         .mark_bar(cornerRadiusTopLeft=5, cornerRadiusBottomLeft=5)
         .encode(
             y=alt.Y("label:N", sort=list(labels.values()), title="", axis=alt.Axis(labels=False)),
-            x=alt.X("daily_bias:Q", title="Too low (−) vs Too high (+)"),
+            x=alt.X("daily_bias:Q", title="Too low (−) vs Too high (+)", axis=alt.Axis(format="+.0%", tickCount=4)),
             color=alt.Color(
                 "method:N",
                 scale=alt.Scale(
@@ -224,7 +234,7 @@ def chart_p1_recovery(rec_df: pd.DataFrame) -> alt.Chart:
         )
         .properties(height=230, title="Under-Guessing Fixed")
     )
-    return alt.hconcat(err_chart, bias_chart).resolve_scale(y="shared")
+    return alt.hconcat(err_chart, bias_chart + zero_rule).resolve_scale(y="shared")
 
 
 def chart_delay_shock(delay_df: pd.DataFrame) -> alt.Chart:
@@ -234,17 +244,27 @@ def chart_delay_shock(delay_df: pd.DataFrame) -> alt.Chart:
         .mark_rule(color=PALETTE["coral"], strokeDash=[5, 4], strokeWidth=2)
         .encode(x="day:Q")
     )
+    rule_lbl = (
+        alt.Chart(pd.DataFrame({"day": [30.8], "y": [6.1], "txt": ["Delay starts (Day 30)"]}))
+        .mark_text(align="left", color=PALETTE["coral"], font="DM Sans", fontSize=11.5, fontWeight=700)
+        .encode(x="day:Q", y="y:Q", text="txt:N")
+    )
     thresh = (
         alt.Chart(pd.DataFrame({"y": [1.95]}))
         .mark_rule(color=PALETTE["saffron"], strokeDash=[3, 3], strokeWidth=1.8)
         .encode(y="y:Q")
     )
+    thresh_lbl = (
+        alt.Chart(pd.DataFrame({"day": [1.0], "y": [2.25], "txt": ["Alert threshold: 1.95d"]}))
+        .mark_text(align="left", color=PALETTE["saffron"], font="DM Sans", fontSize=11.2, fontWeight=700)
+        .encode(x="day:Q", y="y:Q", text="txt:N")
+    )
     bars = (
         alt.Chart(delay_df)
-        .mark_bar(color=PALETTE["slate"], opacity=0.35, cornerRadiusTopLeft=3, cornerRadiusTopRight=3)
+        .mark_bar(color=PALETTE["slate"], opacity=0.35, cornerRadiusTopLeft=3, cornerRadiusTopRight=3, clip=True)
         .encode(
-            x=alt.X("day:Q", title="Day"),
-            y=alt.Y("observed_lt_days:Q", title="Truck delivery time (days)"),
+            x=alt.X("day:Q", title="Day", scale=alt.Scale(domain=[0, 59], nice=False, padding=0)),
+            y=alt.Y("observed_lt_days:Q", title="Truck delivery time (days)", scale=alt.Scale(domain=[0, 6.6], nice=False)),
             tooltip=[
                 alt.Tooltip("day:Q"),
                 alt.Tooltip("observed_lt_days:Q", title="Delivery time (days)"),
@@ -258,6 +278,6 @@ def chart_delay_shock(delay_df: pd.DataFrame) -> alt.Chart:
         .encode(x="day:Q", y="rolling_lt_mean:Q")
     )
     return (
-        (bars + line + rule + thresh)
-        .properties(height=285, title="Late Trucks Starting Day 30 (1.2d → 4.4d) · Alert Trips at 1.95 Days")
+        (bars + line + rule + rule_lbl + thresh + thresh_lbl)
+        .properties(height=290, title="Late Trucks Starting Day 30 (1.2d → 4.4d)")
     )

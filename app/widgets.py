@@ -143,7 +143,7 @@ def render_mc_instrument(
     shelf_life: int,
     apply_cap: bool,
     cap_mult: float,
-    height: int = 368,
+    height: int = 408,
 ) -> None:
     """Interactive 400 What-If Futures simulator with clear readable labels & zero clipping."""
     payload = json.dumps({
@@ -325,8 +325,8 @@ runSim();
     st.iframe(html, width="stretch", height=height)
 
 
-def render_allocation_mosaic(comp_df: pd.DataFrame, height: int = 385) -> None:
-    """Interactive 400-Product Budget Map using a compact 32-column layout so ALL tiles fit cleanly."""
+def render_allocation_mosaic(comp_df: pd.DataFrame, height: int = 408) -> None:
+    """Interactive 400-Product Budget Map: exact 25 x 16 rectangle (zero ragged row)."""
     records = [
         {"s": int(r.store_id), "p": int(r.product_id), "d": round(float(r.desired_qty), 2), "m": round(float(r.milp_qty), 2), "g": round(float(r.greedy_qty), 2)}
         for r in comp_df.itertuples()
@@ -356,8 +356,8 @@ def render_allocation_mosaic(comp_df: pd.DataFrame, height: int = 385) -> None:
   }}
   .tbtn.active {{ background: #4AF0B3; color: #052017; }}
   .tbtn.active.simple {{ background: #90A8B0; color: #071012; }}
-  .grid {{ display: grid; grid-template-columns: repeat(32, 1fr); gap: 4px; margin-bottom: 12px; }}
-  .cell {{ height: 17px; border-radius: 4px; cursor: crosshair; transition: background 0.3s ease, transform 0.14s ease; }}
+  .grid {{ display: grid; grid-template-columns: repeat(25, 1fr); gap: 4px; margin-bottom: 12px; }}
+  .cell {{ height: 14px; border-radius: 3px; cursor: crosshair; transition: background 0.3s ease, transform 0.14s ease; }}
   .cell:hover {{ transform: scale(1.4); z-index: 5; box-shadow: 0 0 0 1.5px #F1F7F4; }}
   .tip {{ font-size: 12.8px; color: #AEC2B8; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; min-height: 22px; }}
   .tip strong {{ color: #F1F7F4; font-family: 'JetBrains Mono', monospace; }}
@@ -413,8 +413,8 @@ function paint() {{
   }});
   document.getElementById('modeTitle').textContent =
     mode === 'smart'
-      ? 'Smart Splitter — Green: funded · Gold: saved from being skipped · Red: skipped'
-      : 'Simple Ranking — Gray: funded · Red: skipped (starved of cash)';
+      ? 'Smart Splitter — Green: funded · Gold: saved · Red: skipped · Dim: none needed'
+      : 'Simple Ranking — Gray: funded · Red: skipped · Dim: none needed';
   document.getElementById('summaryInfo').innerHTML =
     `Items stocked: <strong>${{funded}} / 400</strong>` + (mode === 'smart' ? ` · Extra saved: <strong style="color:#F7BC58;">+${{saved}}</strong>` : '');
 }}

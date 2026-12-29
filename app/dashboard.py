@@ -48,9 +48,9 @@ PROCESSED_DIR = ROOT / "data" / "processed"
 CONFIG_PATH = ROOT / "configs" / "assumptions.yaml"
 
 SCENARIO_LABELS = {
-    "calm": "On-Time Trucks (1 day)",
-    "variable": "Unpredictable Trucks (1–3 days)",
-    "disrupted": "Delayed Trucks (1–7 days)",
+    "calm": "On-Time Trucks (1d)",
+    "variable": "Unpredictable (1–3d)",
+    "disrupted": "Delayed Trucks (1–7d)",
 }
 LABEL_TO_SCENARIO = {v: k for k, v in SCENARIO_LABELS.items()}
 
@@ -115,15 +115,23 @@ st.markdown(
     }}
     .story-grid {{
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        grid-template-columns: repeat(4, 1fr);
         gap: 0.85rem;
         margin-bottom: 1.15rem;
+        align-items: stretch;
     }}
     .story-card {{
         background: rgba(18, 30, 25, 0.78);
         border: 1px solid {PALETTE["border"]};
         border-radius: 14px;
         padding: 0.95rem 1.15rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        height: 100%;
+    }}
+    @media (max-width: 1000px) {{
+        .story-grid {{ grid-template-columns: repeat(2, 1fr); }}
     }}
     .story-card h5 {{
         font-family: 'Sora', sans-serif;
@@ -196,22 +204,24 @@ def _build_plain_english_reason(
 ) -> str:
     have = on_hand + on_way
     msg = (
-        f"For **Store {store_id} · Item {product_id}**, shoppers typically buy **{typical_day:.2f}** units a day "
-        f"(about **{slow_day:.2f}** on slow days and **{busy_day:.2f}** on busy days). "
-        f"With **{SCENARIO_LABELS[scenario].lower()}** (average **{lt_mean:.1f}** days) and running out hurting "
-        f"**{penalty_ratio:.1f}×** more than throwing away extras, you want **{goal_stock:.2f}** units covered. "
-        f"You already have **{have:.2f}** ({on_hand:.2f} on shelf + {on_way:.2f} on the truck), "
-        f"leaving a gap of **{raw_order:.2f}**."
+        f"For <strong>Store {store_id} · Item {product_id}</strong>, shoppers typically buy "
+        f"<strong>{typical_day:.2f}</strong> units a day (about <strong>{slow_day:.2f}</strong> on slow days "
+        f"and <strong>{busy_day:.2f}</strong> on busy days). With <strong>{SCENARIO_LABELS[scenario].lower()}</strong> "
+        f"(average <strong>{lt_mean:.1f}</strong> days) and running out hurting <strong>{penalty_ratio:.1f}×</strong> "
+        f"more than throwing away extras, you want <strong>{goal_stock:.2f}</strong> units covered. "
+        f"You already have <strong>{have:.2f}</strong> ({on_hand:.2f} on shelf + {on_way:.2f} on the truck), "
+        f"leaving a gap of <strong>{raw_order:.2f}</strong>."
     )
     if was_capped:
         msg += (
-            f" Because this food only stays fresh for **{shelf_life} day(s)**, our **Freshness Limit** "
-            f"trimmed the order down to **{final_order:.2f}** so it won't spoil together."
+            f" Because this food only stays fresh for <strong>{shelf_life} day(s)</strong>, our "
+            f"<strong>Freshness Limit</strong> trimmed the order down to <strong>{final_order:.2f}</strong> "
+            f"so it won't spoil together."
         )
     else:
-        msg += f" Final suggested order: **{final_order:.2f}**."
+        msg += f" Final suggested order: <strong>{final_order:.2f}</strong>."
     if needs_check:
-        msg += " **Heads up:** Recent sales surprised our estimates — worth a quick human look."
+        msg += " <strong>Heads up:</strong> Recent sales surprised our estimates — worth a quick human look."
     return msg
 
 
@@ -549,7 +559,7 @@ with tabs[0]:
                     shelf_life=shelf_life,
                     apply_cap=apply_cap,
                     cap_mult=cap_mult,
-                    height=368,
+                    height=408,
                 )
             with hist_col:
                 if not sku_hist.empty:
@@ -652,24 +662,23 @@ with tabs[1]:
         m_ben = float(milp_meta["expected_net_benefit"])
         g_ben = float(greedy_meta["expected_net_benefit"])
         lift_pct = ((m_ben / g_ben) - 1.0) * 100.0 if g_ben > 0 else 0.0
-        rescued = int(milp_meta["n_funded_skus"]) - int(greedy_meta["n_funded_skus"])
+        comp_skus = milp_out[["store_id", "product_id", "desired_qty", "unit_cost", "unit_space", "alloc_qty"]].rename(
+            columns={"alloc_qty": "milp_qty"}
+        )
+        comp_skus["greedy_qty"] = greedy_out["alloc_qty"].to_numpy()
+        rescued_df = comp_skus[(comp_skus["milp_qty"] > 0.01) & (comp_skus["greedy_qty"] <= 0.01)]
+        net_extra = int(milp_meta["n_funded_skus"]) - int(greedy_meta["n_funded_skus"])
 
         render_kpi_strip(
             [
                 ("Extra Value Gained", f"{lift_pct:+.1f}%", "Better return from same cash", "mint"),
-                ("Items Stocked", f"{milp_meta['n_funded_skus']} / 400", f"{rescued:+d} extra saved (gold tiles)", "saffron"),
+                ("Items Stocked", f"{milp_meta['n_funded_skus']} / 400", f"{len(rescued_df)} saved (gold) · net {net_extra:+d} vs Simple", "saffron"),
                 ("Cash Used", f"{milp_meta['budget_used']:,.1f}", f"Limit {milp_meta['budget_limit']:,.1f} ({budget_pct}%)", "slate"),
                 ("Fridge Space Used", f"{milp_meta['space_used']:,.1f}", f"Limit {milp_meta['space_limit']:,.1f} ({space_pct}%)", "slate"),
             ]
         )
 
-        comp_skus = milp_out[["store_id", "product_id", "desired_qty", "unit_cost", "unit_space", "alloc_qty"]].rename(
-            columns={"alloc_qty": "milp_qty"}
-        )
-        comp_skus["greedy_qty"] = greedy_out["alloc_qty"].to_numpy()
-        render_allocation_mosaic(comp_skus, height=385)
-
-        rescued_df = comp_skus[(comp_skus["milp_qty"] > 0.01) & (comp_skus["greedy_qty"] <= 0.01)]
+        render_allocation_mosaic(comp_skus, height=408)
         with st.expander(f"See the {len(rescued_df)} items Smart Splitter saved from being skipped", expanded=False):
             st.dataframe(
                 rescued_df.sort_values("milp_qty", ascending=False).head(40),
@@ -721,8 +730,10 @@ with tabs[2]:
     if not ab.empty:
         ev1, ev2 = st.columns(2)
         with ev1:
-            ab_scen_lbl = st.radio("Delivery situation", list(SCENARIO_LABELS.values()), index=2, horizontal=True, key="ev_sc")
-            ab_scen = LABEL_TO_SCENARIO[ab_scen_lbl]
+            short_scen = {"calm": "On-Time", "variable": "Unpredictable", "disrupted": "Delayed"}
+            short_to_scen = {v: k for k, v in short_scen.items()}
+            ab_scen_lbl = st.radio("Delivery situation", list(short_scen.values()), index=2, horizontal=True, key="ev_sc")
+            ab_scen = short_to_scen[ab_scen_lbl]
         with ev2:
             lens_choice = st.radio(
                 "Which days to count",
@@ -741,12 +752,12 @@ with tabs[2]:
         if not hold.empty:
             st.markdown("#### Final Unseen Test Week (+19.5% Hotter Summer Jump)")
             show_h = hold.copy()
-            show_h["scenario"] = show_h["scenario"].map(SCENARIO_LABELS).fillna(show_h["scenario"])
+            show_h["scenario"] = show_h["scenario"].map({"calm": "On-Time", "variable": "Unpredictable", "disrupted": "Delayed"}).fillna(show_h["scenario"])
             show_h["experiment"] = show_h["experiment"].map(
                 {
                     "exp1_raw_baseline": "Basic Rule",
-                    "exp4_raw_quantile_uncertainty": "Smart System (Raw)",
-                    "exp4_rec_quantile_uncertainty": "Smart System (Fixed Sales)",
+                    "exp4_raw_quantile_uncertainty": "Smart (Raw)",
+                    "exp4_rec_quantile_uncertainty": "Smart (Fixed)",
                 }
             ).fillna(show_h["experiment"])
             st.dataframe(
@@ -754,11 +765,11 @@ with tabs[2]:
                 width="stretch",
                 hide_index=True,
                 column_config={
-                    "scenario": st.column_config.TextColumn("Deliveries"),
-                    "experiment": st.column_config.TextColumn("Approach"),
-                    "fill_rate": st.column_config.NumberColumn("Orders Filled", format="%.1%"),
-                    "waste_rate": st.column_config.NumberColumn("Spoilage", format="%.1%"),
-                    "total_cost": st.column_config.NumberColumn("Total Cost", format="%.1f"),
+                    "scenario": st.column_config.TextColumn("Trucks"),
+                    "experiment": st.column_config.TextColumn("Method"),
+                    "fill_rate": st.column_config.NumberColumn("Filled", format="%.1%"),
+                    "waste_rate": st.column_config.NumberColumn("Waste", format="%.1%"),
+                    "total_cost": st.column_config.NumberColumn("Cost", format="%.1f"),
                 },
             )
             st.caption("Savings vs. Basic Rule: **10.1% lower** on-time · **24.8% lower** unpredictable · **36.4% lower** delayed.")
