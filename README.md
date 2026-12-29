@@ -40,6 +40,7 @@ streamlit run app/dashboard.py
 ## Documentation
 
 - [docs/architecture_and_portfolio_summary.md](docs/architecture_and_portfolio_summary.md) — Mermaid architecture, evidence-backed portfolio bullets, limitations, future work.
+- [docs/frontend_design_prompt.md](docs/frontend_design_prompt.md) — UI/UX design prompt & system tokens behind *The 6 AM Produce Desk* (`app/dashboard.py`, `app/ui_theme.py`, `app/charts.py`).
 - [docs/data_card.md](docs/data_card.md) · [docs/data_dictionary.md](docs/data_dictionary.md) · [docs/assumptions.md](docs/assumptions.md)
 - [docs/phase1_audit_report.md](docs/phase1_audit_report.md) — Data quality, sentinel SKUs, stockout anatomy.
 - [docs/phase2_baseline_report.md](docs/phase2_baseline_report.md) — Baselines & FIFO simulator benchmark.
