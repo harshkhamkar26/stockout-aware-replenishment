@@ -116,3 +116,7 @@ scripts/                    # Reproducible download & phase runner scripts
 src/replenishment/          # Core library (validation, recovery, forecasting, ACI, MILP, P8-P10, API)
 tests/                      # 29 automated unit & API tests
 ```
+
+---
+
+*Part of Harsh Khamkar's **Applied AI & Agentic Systems** track — browse [more projects in this topic](https://github.com/harshkhamkar26?tab=repositories&q=topic%3Aapplied-ai) or return to the [GitHub Profile](https://github.com/harshkhamkar26).*
